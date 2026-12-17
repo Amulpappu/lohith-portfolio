@@ -107,7 +107,7 @@ describe("Honest content", () => {
     for (const s of ["Deployed (Render)", "Working bot", "Prototype · in development", "Android app (APK)", "Workshop projects", "Live on Vercel", "Under review", "Reached Level 2", "Participated (24-hour hackathon)", "Top 10 of 572"]) {
       expect(document.body).toHaveTextContent(s);
     }
-    for (const gone of ["IndiaSkills", "IT HAPPENS @ RAALE"]) {
+    for (const gone of ["IndiaSkills"]) {
       expect(document.querySelector("#achievements")).not.toHaveTextContent(gone);
     }
     expect(document.querySelector("#achievements")).not.toHaveTextContent(/won|winner/i);

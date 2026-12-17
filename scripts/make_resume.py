@@ -164,6 +164,7 @@ story += section("Competitions")
 story += bullets([
     "<b>Vishwakarma Awards 2026–27</b> — CurrentGuard AI (Sustainable Energy · Smart Grids): Reached Level 2.",
     "<b>Seva First Innovation Challenge (SFIC) 2026</b> — AgriGuard: Under review.",
+    "<b>IT HAPPENS @ RAALE #14</b> — NoteNinja (Team Lead), campus notes hub + smart timetable: Under review.",
     "<b>International Hackathon 5.0 (ACE TeamUp Challenge)</b> — Hakemate, Domain 4: Participated (24-hour hackathon).",
 ])
 

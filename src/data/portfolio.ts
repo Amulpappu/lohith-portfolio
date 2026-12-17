@@ -207,6 +207,11 @@ export const site = {
       status: "Reached Level 2",
     },
     {
+      title: "IT HAPPENS @ RAALE #14 (Rathinam Centre of Excellence)",
+      detail: "NoteNinja · Team Lead · both challenges in one dashboard",
+      status: "Under review",
+    },
+    {
       title: "International Hackathon 5.0 (ACE TeamUp Challenge)",
       detail: "Hakemate · Domain 4, AI & Student Collaboration",
       status: "Participated (24-hour hackathon)",
