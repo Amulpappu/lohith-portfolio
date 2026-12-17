@@ -198,24 +198,18 @@ export const site = {
     {
       title: "PromptWars × Rathinam Technical Campus (Google for Developers · Hack2skill)",
       detail: "SkillPath AI · solo · AI evaluation 95.99/100",
-      status: "Top 10 of 549",
+      status: "Top 10 of 572",
     },
-    { title: "Seva First Innovation Challenge (SFIC)", detail: "AgriGuard", status: "Submitted (2026)" },
+    { title: "Seva First Innovation Challenge (SFIC)", detail: "AgriGuard", status: "Under review" },
     {
       title: "Vishwakarma Awards 2026–27",
       detail: "CurrentGuard AI · Sustainable Energy · Smart Grids",
-      status: "Stage 2 (Design Development)",
-    },
-    { title: "IndiaSkills Competition 2026–27 (Tamil Nadu)", detail: "Team-skill entry", status: "Registered" },
-    {
-      title: "IT HAPPENS @ RAALE #14 (Rathinam Centre of Excellence)",
-      detail: "NoteNinja · Team Lead · both challenges in one dashboard",
-      status: "Submitted",
+      status: "Reached Level 2",
     },
     {
       title: "International Hackathon 5.0 (ACE TeamUp Challenge)",
       detail: "Hakemate · Domain 4, AI & Student Collaboration",
-      status: "Registered",
+      status: "Participated (24-hour hackathon)",
     },
   ],
   links: {

@@ -104,8 +104,11 @@ describe("Honest content", () => {
   });
   it("shows the exact status labels and never claims a win", () => {
     render(<Index />);
-    for (const s of ["Deployed (Render)", "Working bot", "Prototype · in development", "Android app (APK)", "Workshop projects", "Live on Vercel", "Submitted (2026)", "Stage 2 (Design Development)", "Registered"]) {
+    for (const s of ["Deployed (Render)", "Working bot", "Prototype · in development", "Android app (APK)", "Workshop projects", "Live on Vercel", "Under review", "Reached Level 2", "Participated (24-hour hackathon)", "Top 10 of 572"]) {
       expect(document.body).toHaveTextContent(s);
+    }
+    for (const gone of ["IndiaSkills", "IT HAPPENS @ RAALE"]) {
+      expect(document.querySelector("#achievements")).not.toHaveTextContent(gone);
     }
     expect(document.querySelector("#achievements")).not.toHaveTextContent(/won|winner/i);
   });
