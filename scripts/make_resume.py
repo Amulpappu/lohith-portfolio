@@ -115,6 +115,13 @@ story += [
         ],
     ),
     project(
+        "ResQMesh", "Offline disaster SOS network (Techspire Social Hackathon)", "ResQMesh",
+        "TypeScript · Node.js · Express · Prisma (SQLite / PostgreSQL) · Socket.IO · Zod · Vitest",
+        [
+            "Offline-first SOS backend (SQLite at HQ, HTTPS cloud sync) with a live Socket.IO dashboard; device tokens, hashed node keys, JWT roles, 9 tests.",
+        ],
+    ),
+    project(
         "AgriGuard", "AI crop disease detection for Indian farmers", "AgriGuard",
         "Next.js · Tailwind CSS · FastAPI · SQLAlchemy · Supabase · Docker",
         [
@@ -129,13 +136,6 @@ story += [
         [
             "Reads bank and UPI SMS alerts on-device to track transactions and running balances offline; data stays on the phone.",
             "Generates password-protected PDF and Excel account statements and syncs each user's ledger to Google Sheets.",
-        ],
-    ),
-    project(
-        "Manjummel", "All-rounder Discord bot", "Manjummel",
-        "Python · discord.py · Pillow",
-        [
-            "Music player with button controls, welcome cards, invite tracker, server stats, and moderation commands with audit logs.",
         ],
     ),
 ]

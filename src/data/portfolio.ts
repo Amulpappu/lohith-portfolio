@@ -86,6 +86,20 @@ const projects: Project[] = [
     links: [{ label: "Live", url: "https://skillpath-ai-green.vercel.app" }],
   },
   {
+    title: "ResQMesh",
+    subtitle: "Offline disaster SOS network · Techspire Social Hackathon",
+    problem: "When towers and internet fail in a disaster, trapped people can't call for help and rescue teams can't see who needs them first.",
+    built: [
+      "SOS API that runs offline on a laptop at the rescue HQ with SQLite and syncs to a cloud copy over HTTPS when internet returns; Prisma also supports PostgreSQL, MySQL and SQL Server",
+      "Live command dashboard, mesh-node health and rescue-team app over Socket.IO, with automatic priority for trapped and medical alerts",
+      "Security: per-SOS device tokens, hashed node API keys, JWT roles, strict Zod validation, anonymised drone device IDs; 9 automated tests",
+    ],
+    tags: ["TypeScript", "Node.js", "Express", "Prisma", "SQLite", "PostgreSQL", "Socket.IO", "Zod", "Vitest"],
+    status: "Working prototype · runs offline",
+    repoUrl: "https://github.com/Amulpappu/ResQMesh",
+    image: og("ResQMesh"),
+  },
+  {
     title: "Manjummel",
     problem: "Discord servers juggle many single-purpose bots.",
     built: [
@@ -189,7 +203,7 @@ export const site = {
     { group: "Software development", items: ["Python", "TypeScript", "JavaScript", "Kotlin"] },
     { group: "Web", items: ["React", "Next.js", "Vite", "Tailwind", "Node.js", "Express", "FastAPI", "Flask", "HTML/CSS"] },
     { group: "AI & automation", items: ["ml5.js", "Teachable Machine", "OCR", "Discord bots (discord.py)", "Google Sheets API"] },
-    { group: "Data & cloud", items: ["PostgreSQL", "Firebase", "Supabase", "Docker", "Vercel", "Render", "Oracle"] },
+    { group: "Data & cloud", items: ["PostgreSQL", "SQLite", "Prisma", "Socket.IO", "Firebase", "Supabase", "Docker", "Vercel", "Render", "Oracle"] },
     { group: "Productivity", items: ["Microsoft Excel", "Google Sheets", "Spreadsheets"] },
     { group: "Creative tools", items: ["Blender", "After Effects", "Runway"] },
     { group: "Focus area", items: ["Cyber Security (student)"] },
