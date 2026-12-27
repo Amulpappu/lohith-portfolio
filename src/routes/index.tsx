@@ -1,5 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import { site, skillIcons, type Project } from "@/data/portfolio";
 
 const TITLE = "Lohith K — Software Engineer · Cyber Security Student";
@@ -215,15 +222,27 @@ function HeroPicture({ name, alt }: { name: "clay" | "render"; alt: string }) {
 }
 
 function ProjectLinks({ p }: { p: Project }) {
+  const button = "cut px-5 py-2.5 transition-colors";
   return (
-    <p className="flex flex-wrap gap-x-6 gap-y-2 font-medium">
+    <p className="flex flex-wrap items-center gap-3 font-medium">
       {p.repoUrl && (
-        <a href={p.repoUrl} {...ext} aria-label={`View code for ${p.title}`} className={link}>
+        <a
+          href={p.repoUrl}
+          {...ext}
+          aria-label={`View code for ${p.title}`}
+          className={`${button} text-primary-foreground hover:text-accent-foreground`}
+        >
           View code
         </a>
       )}
       {(p.links ?? []).map((l) => (
-        <a key={l.url} href={l.url} {...ext} aria-label={`${p.title}: ${l.label}`} className={link}>
+        <a
+          key={l.url}
+          href={l.url}
+          {...ext}
+          aria-label={`${p.title}: ${l.label}`}
+          className={`${button} [--cut-bg:var(--slab-button)] hover:text-accent-foreground`}
+        >
           {l.label}
         </a>
       ))}
@@ -233,7 +252,7 @@ function ProjectLinks({ p }: { p: Project }) {
 
 function Built({ items }: { items: string[] }) {
   return (
-    <ul className="list-disc space-y-1.5 pl-5 text-base leading-snug marker:text-accent">
+    <ul className="list-disc space-y-1.5 pl-5 text-base leading-snug marker:text-[var(--tint-text)]">
       {items.map((b) => (
         <li key={b}>{b}</li>
       ))}
@@ -242,14 +261,15 @@ function Built({ items }: { items: string[] }) {
 }
 
 /** Decorative: the skill's name is always written under it. */
-function SkillIcon({ name }: { name: string }) {
+function SkillIcon({ name, small }: { name: string; small?: boolean }) {
   const icon = skillIcons[name];
   if (!icon) return null;
   const src = `/icons/${icon.file}.svg`;
+  const size = small ? "h-5 w-5 shrink-0" : "h-11 w-11";
   return icon.mono ? (
     <span
       aria-hidden
-      className="h-11 w-11 bg-current"
+      className={`${size} bg-current`}
       style={{
         mask: `url(${src}) center / contain no-repeat`,
         WebkitMask: `url(${src}) center / contain no-repeat`,
@@ -262,9 +282,48 @@ function SkillIcon({ name }: { name: string }) {
       width={44}
       height={44}
       loading="lazy"
-      className="h-11 w-11 object-contain"
+      className={`${size} object-contain`}
     />
   );
+}
+
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-x-5 gap-y-2.5 text-[0.95rem]" aria-label="Built with">
+      {tags.map((s) => (
+        <li key={s} className="flex items-center gap-2">
+          <SkillIcon name={s} small />
+          {s}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A project as a carved stone slab. The parts are decoration; the content sits on top. */
+function Slab({ p, i, children }: { p: Project; i: number; children: ReactNode }) {
+  return (
+    <article className="slab" style={{ "--i": i, "--tint": p.tint ?? "#ff2f9e" } as CSSProperties}>
+      <span className="slab-side" aria-hidden />
+      <span className="slab-edge" aria-hidden />
+      <span className="slab-face" aria-hidden />
+      {children}
+    </article>
+  );
+}
+
+/** Moves the light and tilts the screenshot of the slab under the mouse. */
+function tiltSlab(e: ReactPointerEvent) {
+  if (e.pointerType !== "mouse") return;
+  const el = (e.target as Element).closest<HTMLElement>(".slab");
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+  el.style.setProperty("--mx", `${x.toFixed(0)}px`);
+  el.style.setProperty("--my", `${y.toFixed(0)}px`);
+  el.style.setProperty("--ry", `${(-24 + (x / r.width) * 24).toFixed(1)}deg`);
+  el.style.setProperty("--rx", `${(13 - (y / r.height) * 16).toFixed(1)}deg`);
 }
 
 const Heading = ({ id, children }: { id: string; children: ReactNode }) => (
@@ -375,59 +434,61 @@ export function Index() {
           className={`${wrap} pt-24 md:pt-36`}
         >
           <Heading id="projects-title">Projects</Heading>
-          <div className="stack mt-12 space-y-8 md:mt-16">
-            {large.map((p, i) => (
-              <article
-                key={p.title}
-                style={{ "--i": i } as CSSProperties}
-                className="grid gap-8 border bg-card p-5 md:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-12"
-              >
-                <div className="order-2 flex flex-col gap-4 lg:order-1">
-                  <div>
-                    <h3 className="display text-4xl md:text-5xl">{p.title}</h3>
-                    {p.subtitle && <p className="mt-2 text-muted-foreground">{p.subtitle}</p>}
+          <div onPointerMove={tiltSlab}>
+            <div className="stack mt-12 space-y-12 md:mt-16">
+              {large.map((p, i) => (
+                <Slab key={p.title} p={p} i={i}>
+                  <div className="relative grid h-full gap-10 p-6 pb-8 md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-14">
+                    <div className="order-2 flex flex-col gap-4 lg:order-1">
+                      <div>
+                        <h3 className="display text-5xl md:text-6xl">{p.title}</h3>
+                        {p.subtitle && <p className="mt-2 text-muted-foreground">{p.subtitle}</p>}
+                      </div>
+                      <p className="leading-snug">{p.problem}</p>
+                      <Built items={p.built} />
+                      <Tags tags={p.tags} />
+                      <div className="mt-auto space-y-4 pt-2">
+                        <p className="font-medium text-[var(--tint-text)]">{p.status}</p>
+                        <ProjectLinks p={p} />
+                      </div>
+                    </div>
+                    <div className="shot3d order-1 self-center lg:order-2">
+                      <div className="shot3d-body">
+                        {[5, 4, 3, 2, 1].map((n) => (
+                          <span key={n} style={{ "--n": n } as CSSProperties} aria-hidden />
+                        ))}
+                        <img
+                          src={p.shot}
+                          alt={`Screenshot of ${p.title}`}
+                          loading="lazy"
+                          decoding="async"
+                          width={1440}
+                          height={900}
+                        />
+                      </div>
+                    </div>
                   </div>
-                  <p className="leading-snug">{p.problem}</p>
-                  <Built items={p.built} />
-                  <p className="text-[0.95rem] leading-snug text-muted-foreground">
-                    {p.tags.join(", ")}
-                  </p>
-                  <div className="mt-auto space-y-3 pt-2">
-                    <p className="font-medium text-accent">{p.status}</p>
-                    <ProjectLinks p={p} />
+                </Slab>
+              ))}
+            </div>
+            <div className="mt-16 grid gap-x-8 gap-y-12 md:mt-24 md:grid-cols-2">
+              {more.map((p, i) => (
+                <Slab key={p.title} p={p} i={i}>
+                  <div className="relative flex h-full flex-col gap-4 p-6 pb-8 md:p-9">
+                    <div>
+                      <h3 className="display text-4xl md:text-5xl">{p.title}</h3>
+                      <p className="mt-2 font-medium text-[var(--tint-text)]">{p.status}</p>
+                    </div>
+                    <p className="leading-snug">{p.problem}</p>
+                    <Built items={p.built} />
+                    <Tags tags={p.tags} />
+                    <div className="mt-auto pt-2">
+                      <ProjectLinks p={p} />
+                    </div>
                   </div>
-                </div>
-                <div className="shot order-1 self-center bg-muted lg:order-2">
-                  <img
-                    src={p.shot}
-                    alt={`Screenshot of ${p.title}`}
-                    loading="lazy"
-                    decoding="async"
-                    width={1440}
-                    height={900}
-                    className="aspect-[16/10] w-full object-cover object-top"
-                  />
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="mt-20 grid gap-x-16 border-t md:mt-28 md:grid-cols-2">
-            {more.map((p) => (
-              <article key={p.title} className="flex flex-col gap-4 border-b py-10">
-                <div>
-                  <h3 className="display text-4xl">{p.title}</h3>
-                  <p className="mt-2 font-medium text-accent">{p.status}</p>
-                </div>
-                <p className="leading-snug">{p.problem}</p>
-                <Built items={p.built} />
-                <p className="text-[0.95rem] leading-snug text-muted-foreground">
-                  {p.tags.join(", ")}
-                </p>
-                <div className="mt-auto pt-2">
-                  <ProjectLinks p={p} />
-                </div>
-              </article>
-            ))}
+                </Slab>
+              ))}
+            </div>
           </div>
         </section>
 

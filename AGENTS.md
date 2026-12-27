@@ -17,7 +17,7 @@ This is Lohith K's personal portfolio. It's one page built with TanStack Start, 
    - `shot` (optional): a real screenshot, saved as `public/shots/<name>.webp` (1440 x 900). Run the project and capture it. Never use a mockup or invented numbers. Projects with a `shot` appear as large stacked cards; the others appear in the two-column list below.
    - `links` (optional): extra real links, such as `{ label: "Live", url: "https://..." }` for a deployed site.
 3. **Order:** put the strongest project first, and keep all projects with a `shot` before the ones without. Leave "Jiraiya Bot Monitor" first unless told otherwise.
-4. **Layout:** the page places cards by itself. On a laptop the large cards are 620px tall, so keep `built` to 3 short bullets and check that nothing is cut off.
+4. **Layout:** the page places cards by itself. On a laptop the large cards are 640px tall, so keep `built` to 3 short bullets and check that nothing is cut off.
 5. **Skills:** if the project uses a language or tool that isn't in `skills` yet, add it to the right group, then add its icon: save the official SVG in `public/icons/` and list it in `skillIcons` (`mono: true` for one-colour logos, so they show in both themes). Never draw a fake logo.
 
 ## Résumé
@@ -35,6 +35,7 @@ python3 scripts/make_resume.py public/Lohith_K_Resume.pdf
 - The hero shows two Blender renders of the name: `public/hero/clay*.webp` (grey model) and `public/hero/render*.webp` (finished). Each pair must come from the same camera, or the moving edge won't line up.
 - The page background is `public/bg/cracks.webp` plus `cracks-glow.webp`, lit near the mouse by `StoneBackground`. Keep it faint enough that text stays easy to read.
 - The top bar has no background of its own. `.stone-top` repeats the page background behind it so text fades out before the menu. Don't add a solid colour or border to the header.
+- Project cards are the `.slab` parts in `src/styles.css`. Each project can have a `tint` (its own brand colour) in the data file; everything on the card takes its light from it. Tags show an icon when the name is in `skillIcons`.
 - Light theme = the grey clay, dark theme = the finished render. Colours are the variables at the top of `src/styles.css`.
 - Headings use Grenze Gotisch, everything else uses Hanken Grotesk. Both are installed from npm, not loaded from Google.
 - Don't add files from paid template or asset sites: this repo is public.

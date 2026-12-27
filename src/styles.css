@@ -38,6 +38,10 @@
   --crack: rgb(40 42 60 / 0.2);
   --light: rgb(255 255 255 / 0.6);
   --glow: 0.55;
+  --ice-1: #f6f7fb;
+  --ice-2: #9fb4d6;
+  --slab-crack: 0.22;
+  --slab-button: #d3d6de;
 }
 
 .dark {
@@ -55,6 +59,10 @@
   --crack: rgb(120 125 220 / 0.2);
   --light: rgb(52 48 170 / 0.3);
   --glow: 0.6;
+  --ice-1: #e6dcff;
+  --ice-2: #5b8fe0;
+  --slab-crack: 0.3;
+  --slab-button: #2b2c5c;
 }
 
 @layer base {
@@ -266,15 +274,96 @@
   }
 }
 
-/* ---------- Large project cards stack while you scroll, only when they fit the screen ---------- */
-@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-  .stack > article {
-    position: sticky;
-    top: calc(5.5rem + var(--i) * 14px);
-    height: 620px;
-  }
+/* ---------- Projects: carved stone slabs, built like the 3D letters ---------- */
+.slab {
+  --cut: 26px;
+  --shape: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  --mx: 88%;
+  --my: 0%;
+  --rx: 8deg;
+  --ry: -19deg;
+  --tint-text: color-mix(in srgb, var(--tint) 58%, var(--foreground));
+  position: relative;
+  isolation: isolate;
 }
-.shot {
+.slab > span {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: var(--shape);
+}
+/* the icy thickness under the slab */
+.slab > .slab-side {
+  inset: 14px 0 -14px;
+  background: linear-gradient(
+    100deg,
+    var(--ice-1),
+    var(--ice-2) 38%,
+    color-mix(in srgb, var(--tint) 55%, var(--ice-1)) 78%,
+    var(--ice-2)
+  );
+}
+/* the lit edge: always bright at one corner, and near the mouse */
+.slab > .slab-edge {
+  background:
+    radial-gradient(
+      circle 26rem at var(--mx) var(--my),
+      color-mix(in srgb, var(--tint) 45%, #fff),
+      var(--tint) 40%,
+      transparent
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--tint) 60%, var(--border)),
+      var(--border) 45%,
+      color-mix(in srgb, var(--tint) 70%, var(--border))
+    );
+}
+/* the stone face */
+.slab > .slab-face {
+  inset: 2px;
+  background:
+    radial-gradient(
+      circle 24rem at var(--mx) var(--my),
+      color-mix(in srgb, var(--tint) 20%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 60% 85% at 82% 45%,
+      color-mix(in srgb, var(--tint) 34%, transparent),
+      transparent
+    ),
+    var(--card);
+}
+.slab > .slab-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--tint) 55%, var(--foreground));
+  opacity: var(--slab-crack);
+  mask: url(/bg/cracks.webp) calc(var(--i) * 31%) calc(var(--i) * 47%) / 1500px auto;
+  -webkit-mask: url(/bg/cracks.webp) calc(var(--i) * 31%) calc(var(--i) * 47%) / 1500px auto;
+}
+
+/* the screenshot is a solid block too */
+.shot3d {
+  padding: 0 1.25rem 1rem 0;
+  perspective: 1300px;
+}
+.shot3d-body {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.shot3d-body > * {
   clip-path: polygon(
     0 0,
     calc(100% - 22px) 0,
@@ -283,6 +372,39 @@
     22px 100%,
     0 calc(100% - 22px)
   );
+}
+.shot3d-body > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+.shot3d-body > span {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--n) * -11px));
+  background: linear-gradient(120deg, var(--ice-1), color-mix(in srgb, var(--tint) 75%, #fff));
+}
+.shot3d-body > span:last-of-type {
+  inset: -2px;
+  background: var(--tint);
+}
+@media (max-width: 1023px) {
+  .slab {
+    --rx: 6deg;
+    --ry: -11deg;
+    --cut: 20px;
+  }
+}
+
+/* Large slabs stack while you scroll, only when they fit the screen */
+@media (min-width: 1024px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) {
+  .stack > .slab {
+    position: sticky;
+    top: calc(5.5rem + var(--i) * 14px);
+    height: 640px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

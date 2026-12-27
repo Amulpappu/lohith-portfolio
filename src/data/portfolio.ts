@@ -16,6 +16,8 @@ export type Project = {
   repoUrl?: string;
   /** Real screenshot in public/shots (1440 wide, .webp). Projects with one show as large stacked cards; keep them first. */
   shot?: string;
+  /** The project's own colour, used for the light on its card. Pink if left out. */
+  tint?: string;
   /** Extra links shown inside the card (other repos, live demos). */
   links?: ProjectLink[];
 };
@@ -34,6 +36,7 @@ const projects: Project[] = [
     status: "Deployed (Render)",
     repoUrl: "https://github.com/Amulpappu/jiraiya-bot-monitor",
     shot: "/shots/jiraiya.webp",
+    tint: "#8f63ff",
   },
   {
     title: "Hakemate",
@@ -49,6 +52,7 @@ const projects: Project[] = [
     status: "Live on Vercel",
     repoUrl: "https://github.com/Amulpappu/hakemate",
     shot: "/shots/hakemate.webp",
+    tint: "#ff7b1c",
     links: [{ label: "Live", url: "https://hakemate.vercel.app" }],
   },
   {
@@ -65,6 +69,7 @@ const projects: Project[] = [
     status: "Live on Vercel · Team Lead",
     repoUrl: "https://github.com/Amulpappu/God-Promo-Raale",
     shot: "/shots/noteninja.webp",
+    tint: "#2f8bff",
     links: [{ label: "Live", url: "https://noteninja-alpha.vercel.app" }],
   },
   {
@@ -81,6 +86,7 @@ const projects: Project[] = [
     status: "Live on Vercel · 95.99/100 AI evaluation",
     repoUrl: "https://github.com/Amulpappu/skillpath-ai",
     shot: "/shots/skillpath.webp",
+    tint: "#23b566",
     links: [{ label: "Live", url: "https://skillpath-ai-green.vercel.app" }],
   },
   {
@@ -106,6 +112,7 @@ const projects: Project[] = [
     ],
     status: "Working prototype · runs offline",
     repoUrl: "https://github.com/Amulpappu/ResQMesh",
+    tint: "#ff2f9e",
   },
   {
     title: "Manjummel",
@@ -118,6 +125,7 @@ const projects: Project[] = [
     tags: ["Python", "discord.py", "Pillow"],
     status: "Working bot",
     repoUrl: "https://github.com/Amulpappu/Manjummel",
+    tint: "#16b8d4",
   },
   {
     title: "AgriGuard",
@@ -126,6 +134,7 @@ const projects: Project[] = [
     tags: ["Next.js", "FastAPI", "Supabase", "Tailwind", "AI/ML"],
     status: "Prototype · in development",
     repoUrl: "https://github.com/Amulpappu/AgriGuard",
+    tint: "#5fb838",
   },
   {
     title: "SpendWise",
@@ -138,6 +147,7 @@ const projects: Project[] = [
     tags: ["Kotlin", "Android", "Firebase Auth"],
     status: "Android app (APK)",
     repoUrl: "https://github.com/Amulpappu/SpendWise",
+    tint: "#12c79f",
   },
   {
     title: "Moonlight ML Workshop",
@@ -148,6 +158,7 @@ const projects: Project[] = [
     ],
     tags: ["ml5.js", "p5.js", "JavaScript"],
     status: "Workshop projects",
+    tint: "#a56bff",
     links: [
       { label: "Image", url: "https://github.com/Amulpappu/MoonLight-Machine-Learning-Workshop" },
       {
@@ -167,6 +178,7 @@ const projects: Project[] = [
     tags: ["HTML", "CSS", "JavaScript"],
     status: "Live on Vercel",
     repoUrl: "https://github.com/Amulpappu/Designer",
+    tint: "#ff3d4a",
     links: [{ label: "Live", url: "https://designer-coral.vercel.app" }],
   },
 ];
@@ -176,10 +188,14 @@ const projects: Project[] = [
  * A skill that isn't listed here still shows, with its name only.
  */
 export const skillIcons: Record<string, { file: string; mono?: boolean }> = {
+  "Discord.py": { file: "discord" },
+  "discord.py": { file: "discord" },
+  "Gemini API": { file: "gemini" },
+  Kotlin: { file: "kotlin" },
+  "Firebase Auth": { file: "firebase" },
   Python: { file: "python" },
   TypeScript: { file: "typescript" },
   JavaScript: { file: "javascript" },
-  Kotlin: { file: "kotlin" },
   React: { file: "react" },
   "Next.js": { file: "nextjs", mono: true },
   Vite: { file: "vite" },
