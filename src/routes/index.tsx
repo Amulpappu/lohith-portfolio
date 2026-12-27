@@ -65,6 +65,51 @@ function useHeroWipe() {
   return stage;
 }
 
+/** Cracked stone behind the page. The light follows the mouse, or the scroll on touch screens. */
+function StoneBackground() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+    const mouse = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches;
+    const w = () => window.innerWidth;
+    const h = () => window.innerHeight;
+    let to = { x: w() * 0.72, y: h() * 0.4 };
+    const at = { ...to };
+    let raf = 0;
+    const step = () => {
+      at.x += (to.x - at.x) * 0.1;
+      at.y += (to.y - at.y) * 0.1;
+      el.style.setProperty("--x", `${at.x.toFixed(1)}px`);
+      el.style.setProperty("--y", `${at.y.toFixed(1)}px`);
+      raf = Math.abs(to.x - at.x) + Math.abs(to.y - at.y) > 0.5 ? requestAnimationFrame(step) : 0;
+    };
+    const go = (x: number, y: number) => {
+      to = { x, y };
+      if (!raf) raf = requestAnimationFrame(step);
+    };
+    const move = (e: PointerEvent) => go(e.clientX, e.clientY);
+    const scroll = () => {
+      const s = window.scrollY / 520;
+      go(w() * (0.5 + 0.42 * Math.sin(s)), h() * (0.5 + 0.3 * Math.cos(s * 0.7)));
+    };
+    if (mouse) window.addEventListener("pointermove", move, { passive: true });
+    else window.addEventListener("scroll", scroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", scroll);
+    };
+  }, []);
+  return (
+    <div ref={ref} className="stone" aria-hidden>
+      <div className="stone-light" />
+      <div className="stone-cracks" />
+      <div className="stone-glow" />
+    </div>
+  );
+}
+
 /** True while the header sits on top of the hero picture. */
 function useOverHero() {
   const [over, setOver] = useState(true);
@@ -227,6 +272,7 @@ export function Index() {
   const wrap = "mx-auto max-w-[1240px] px-5 md:px-10";
   return (
     <div className="min-h-screen">
+      <StoneBackground />
       <a
         href="#main"
         className="sr-only z-[60] bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

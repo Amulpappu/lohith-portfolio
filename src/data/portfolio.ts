@@ -211,6 +211,7 @@ export const skillIcons: Record<string, { file: string; mono?: boolean }> = {
   Blender: { file: "blender" },
   "After Effects": { file: "after-effects" },
   Runway: { file: "runway", mono: true },
+  ChatGPT: { file: "chatgpt", mono: true },
   Claude: { file: "claude" },
   Gemini: { file: "gemini" },
   Antigravity: { file: "antigravity" },
@@ -280,7 +281,16 @@ export const site = {
     },
     {
       group: "AI tools",
-      items: ["Claude", "Gemini", "Antigravity", "Google AI Studio", "Lovable", "Ollama", "Runway"],
+      items: [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Antigravity",
+        "Google AI Studio",
+        "Lovable",
+        "Ollama",
+        "Runway",
+      ],
     },
     {
       group: "Data & cloud",

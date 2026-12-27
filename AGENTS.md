@@ -33,6 +33,7 @@ python3 scripts/make_resume.py public/Lohith_K_Resume.pdf
 ## Look
 
 - The hero shows two Blender renders of the name: `public/hero/clay*.webp` (grey model) and `public/hero/render*.webp` (finished). Each pair must come from the same camera, or the moving edge won't line up.
+- The page background is `public/bg/cracks.webp` plus `cracks-glow.webp`, lit near the mouse by `StoneBackground`. Keep it faint enough that text stays easy to read.
 - Light theme = the grey clay, dark theme = the finished render. Colours are the variables at the top of `src/styles.css`.
 - Headings use Grenze Gotisch, everything else uses Hanken Grotesk. Both are installed from npm, not loaded from Google.
 - Don't add files from paid template or asset sites: this repo is public.

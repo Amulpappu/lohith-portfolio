@@ -35,6 +35,9 @@
   --accent-foreground: #ffffff;
   --border: #c3c5c3;
   --input: #c3c5c3;
+  --crack: rgb(40 42 60 / 0.2);
+  --light: rgb(255 255 255 / 0.6);
+  --glow: 0.55;
 }
 
 .dark {
@@ -49,6 +52,9 @@
   --accent-foreground: #0c0b22;
   --border: #26274f;
   --input: #26274f;
+  --crack: rgb(120 125 220 / 0.2);
+  --light: rgb(52 48 170 / 0.3);
+  --glow: 0.6;
 }
 
 @layer base {
@@ -59,8 +65,10 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
-  body {
+  html {
     background-color: var(--color-background);
+  }
+  body {
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
@@ -106,6 +114,64 @@
   }
   &:hover::before {
     background: var(--cut-hover, var(--accent));
+  }
+}
+
+/* ---------- Page background: cracked stone that lights up near the pointer ---------- */
+.stone {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --x: 72%;
+  --y: 40%;
+}
+.stone > * {
+  position: absolute;
+  inset: 0;
+}
+.stone-cracks {
+  background: var(--crack);
+  mask: url(/bg/cracks.webp) center / cover no-repeat;
+  -webkit-mask: url(/bg/cracks.webp) center / cover no-repeat;
+}
+.stone-light {
+  background: radial-gradient(circle 34rem at var(--x) var(--y), var(--light), transparent);
+}
+.stone-glow {
+  background: url(/bg/cracks-glow.webp) center / cover no-repeat;
+  opacity: var(--glow);
+  mask-image: radial-gradient(
+    circle 24rem at var(--x) var(--y),
+    #000 5%,
+    rgb(0 0 0 / 0.45) 45%,
+    transparent
+  );
+  -webkit-mask-image: radial-gradient(
+    circle 24rem at var(--x) var(--y),
+    #000 5%,
+    rgb(0 0 0 / 0.45) 45%,
+    transparent
+  );
+}
+
+/* Phones: text covers the whole width, so the glow is softer and smaller. */
+@media (max-width: 767px) {
+  .stone-glow {
+    opacity: calc(var(--glow) * 0.65);
+    mask-image: radial-gradient(
+      circle 15rem at var(--x) var(--y),
+      #000 5%,
+      rgb(0 0 0 / 0.4) 50%,
+      transparent
+    );
+    -webkit-mask-image: radial-gradient(
+      circle 15rem at var(--x) var(--y),
+      #000 5%,
+      rgb(0 0 0 / 0.4) 50%,
+      transparent
+    );
   }
 }
 
