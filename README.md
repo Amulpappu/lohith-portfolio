@@ -6,13 +6,21 @@ Personal portfolio of **Lohith K**, first-year B.E. CSE (Cyber Security) student
 
 A 3D name made in Blender opens the page, then a cracked-stone design with About, Projects, Skills, Achievements and Contact sections. Every project card links to its own GitHub repository.
 
-## Tech stack
+<p align="center"><picture><source media="(max-width: 600px)" srcset=".github/readme/short-phone.webp"><img src=".github/readme/short.webp" width="100%" alt="My work in one place, opened by my own name in 3D. A 3D name made in Blender that changes from clay to colour. Projects on carved stone cards. Works on phones, in dark and light mode."></picture></p>
+
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-1-phone.webp"><img src=".github/readme/title-1.webp" width="100%" alt="A look inside"></picture></h3>
+
+<p align="center"><img src=".github/readme/look.webp" width="100%" alt="Portfolio home page with the 3D name"></p>
+
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-2-phone.webp"><img src=".github/readme/title-2.webp" width="100%" alt="Tech stack"></picture></h3>
 
 - [TanStack Start](https://tanstack.com/start) + React 19
 - Tailwind CSS v4
 - Vite
 - Vitest + Testing Library
 - Deployed on Vercel
+
+<h3><picture><source media="(max-width: 600px)" srcset=".github/readme/title-3-phone.webp"><img src=".github/readme/title-3.webp" width="100%" alt="For developers"></picture></h3>
 
 <details>
 <summary><b>Edit the content</b></summary>
