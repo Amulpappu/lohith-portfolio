@@ -111,7 +111,7 @@ const projects: Project[] = [
       "Vitest",
     ],
     status: "Working prototype · runs offline",
-    repoUrl: "https://github.com/Amulpappu/ResQMesh",
+    // The ResQMesh repo is private. Add repoUrl back when it is public.
     tint: "#ff2f9e",
   },
   {
@@ -135,6 +135,7 @@ const projects: Project[] = [
     status: "Prototype · in development",
     repoUrl: "https://github.com/Amulpappu/AgriGuard",
     tint: "#5fb838",
+    links: [{ label: "Live", url: "https://agriguard-two-phi.vercel.app" }],
   },
   {
     title: "SpendWise",
@@ -146,7 +147,7 @@ const projects: Project[] = [
     ],
     tags: ["Kotlin", "Android", "Firebase Auth"],
     status: "Android app (APK)",
-    repoUrl: "https://github.com/Amulpappu/SpendWise",
+    // The SpendWise repo is private. Add repoUrl back when it is public.
     tint: "#12c79f",
   },
   {

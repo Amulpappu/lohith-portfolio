@@ -226,6 +226,7 @@ function HeroPicture({ name, alt }: { name: "clay" | "render"; alt: string }) {
 
 function ProjectLinks({ p }: { p: Project }) {
   const button = "cut px-5 py-2.5 transition-colors";
+  if (!p.repoUrl && !p.links?.length) return null;
   return (
     <p className="flex flex-wrap items-center gap-3 font-medium">
       {p.repoUrl && (
