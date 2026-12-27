@@ -14,10 +14,10 @@ This is Lohith K's personal portfolio. It's one page built with TanStack Start, 
    - `tags`: the real languages and libraries used. Check the repo's language bar, `requirements.txt` or `package.json`.
    - `status`: an honest label. Use "Deployed (...)" only if there's a live link. Otherwise use something like "Working bot", "Prototype · in development", "Android app (APK)" or "Workshop project".
    - `repoUrl`: the **exact** repo URL, `https://github.com/Amulpappu/<repo-name>`. Never use the profile URL `https://github.com/Amulpappu`.
-   - `image`: `og("<repo-name>")`. This is the repo's GitHub preview image.
+   - `shot` (optional): a real screenshot, saved as `public/shots/<name>.webp` (1440 x 900). Run the project and capture it. Never use a mockup or invented numbers. Projects with a `shot` appear as large stacked cards; the others appear in the two-column list below.
    - `links` (optional): extra real links, such as `{ label: "Live", url: "https://..." }` for a deployed site.
-3. **Order:** put the strongest project first. Leave "Jiraiya Bot Monitor" as the first, `featured: true` card unless told otherwise.
-4. **Layout:** cards sit in a 3-column grid, and wide cards take 2 columns. If the last row ends up with a gap, make one card wide (see `p.featured || p.title === "Gamer Portfolio"` in `src/routes/index.tsx`).
+3. **Order:** put the strongest project first, and keep all projects with a `shot` before the ones without. Leave "Jiraiya Bot Monitor" first unless told otherwise.
+4. **Layout:** the page places cards by itself. On a laptop the large cards are 620px tall, so keep `built` to 3 short bullets and check that nothing is cut off.
 5. **Skills:** if the project uses a language or tool that isn't in `skills` yet, add it to the right group.
 
 ## Résumé
@@ -29,6 +29,13 @@ When you add a strong new project, also add it to the script. Keep the PDF to on
 pip install reportlab
 python3 scripts/make_resume.py public/Lohith_K_Resume.pdf
 ```
+
+## Look
+
+- The hero shows two Blender renders of the name: `public/hero/clay*.webp` (grey model) and `public/hero/render*.webp` (finished). Each pair must come from the same camera, or the moving edge won't line up.
+- Light theme = the grey clay, dark theme = the finished render. Colours are the variables at the top of `src/styles.css`.
+- Headings use Grenze Gotisch, everything else uses Hanken Grotesk. Both are installed from npm, not loaded from Google.
+- Don't add files from paid template or asset sites: this repo is public.
 
 ## Rules
 

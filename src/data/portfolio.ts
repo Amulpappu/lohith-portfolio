@@ -14,21 +14,17 @@ export type Project = {
   status: string;
   /** Exact repository URL. Leave it out until the real link exists. */
   repoUrl?: string;
-  /** GitHub repo preview image. */
-  image: string;
-  featured?: boolean;
+  /** Real screenshot in public/shots (1440 wide, .webp). Projects with one show as large stacked cards; keep them first. */
+  shot?: string;
   /** Extra links shown inside the card (other repos, live demos). */
   links?: ProjectLink[];
 };
-
-const og = (repo: string) => `https://opengraph.githubassets.com/1/Amulpappu/${repo}`;
 
 const projects: Project[] = [
   {
     title: "Jiraiya Bot Monitor",
     subtitle: "Mechanic shop management · Admin panel",
-    problem:
-      "A mechanic shop tracked services, kits and invoices by hand across Discord messages.",
+    problem: "A mechanic shop tracked services, kits and invoices by hand across Discord messages.",
     built: [
       "Discord bot that reads service, kit and invoice messages — including screenshots via OCR",
       "Logs entries to Google Sheets with kit/service pricing",
@@ -37,13 +33,13 @@ const projects: Project[] = [
     tags: ["Python", "Discord.py", "OCR", "Google Sheets API", "Flask", "Render"],
     status: "Deployed (Render)",
     repoUrl: "https://github.com/Amulpappu/jiraiya-bot-monitor",
-    image: og("jiraiya-bot-monitor"),
-    featured: true,
+    shot: "/shots/jiraiya.webp",
   },
   {
     title: "Hakemate",
     subtitle: "AI teammate finder for hackathons",
-    problem: "Students miss hackathons because they can't find teammates with the right skills and free time.",
+    problem:
+      "Students miss hackathons because they can't find teammates with the right skills and free time.",
     built: [
       "Team DNA engine in Postgres that scores each teammate out of 100 and explains why",
       "Google sign-in, team invites, team chat and a task board on Supabase with row-level security",
@@ -52,13 +48,14 @@ const projects: Project[] = [
     tags: ["React", "Vite", "Node.js", "Express", "Supabase", "PostgreSQL", "Vercel"],
     status: "Live on Vercel",
     repoUrl: "https://github.com/Amulpappu/hakemate",
-    image: og("hakemate"),
+    shot: "/shots/hakemate.webp",
     links: [{ label: "Live", url: "https://hakemate.vercel.app" }],
   },
   {
     title: "NoteNinja",
     subtitle: "Campus notes hub and smart timetable",
-    problem: "Juniors lose seniors' notes in WhatsApp groups and miss classes and deadlines kept in different places.",
+    problem:
+      "Juniors lose seniors' notes in WhatsApp groups and miss classes and deadlines kept in different places.",
     built: [
       "One dashboard: seniors share notes, papers and tips; moderators approve before they show as Verified",
       "Smart timetable with clash checks, assignment deadlines and reminders sent only once",
@@ -67,13 +64,14 @@ const projects: Project[] = [
     tags: ["JavaScript", "HTML", "CSS", "Supabase", "PostgreSQL", "Vercel"],
     status: "Live on Vercel · Team Lead",
     repoUrl: "https://github.com/Amulpappu/God-Promo-Raale",
-    image: og("God-Promo-Raale"),
+    shot: "/shots/noteninja.webp",
     links: [{ label: "Live", url: "https://noteninja-alpha.vercel.app" }],
   },
   {
     title: "SkillPath AI",
     subtitle: "Multi-agent learning paths · PromptWars × RTC",
-    problem: "Learning platforms give everyone the same courses, whatever skills they already have or career they want.",
+    problem:
+      "Learning platforms give everyone the same courses, whatever skills they already have or career they want.",
     built: [
       "Five Gemini agents (Skill Analyst, Career Matcher, Learning Planner, Assessment Agent, AI Mentor) with a live hand-off log",
       "Weighted career-match score and a week-by-week roadmap that adds revision steps after a failed quiz or rebuilds on a goal change",
@@ -82,22 +80,32 @@ const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "Gemini API", "Tailwind", "Zod", "Vitest", "Vercel"],
     status: "Live on Vercel · 95.99/100 AI evaluation",
     repoUrl: "https://github.com/Amulpappu/skillpath-ai",
-    image: og("skillpath-ai"),
+    shot: "/shots/skillpath.webp",
     links: [{ label: "Live", url: "https://skillpath-ai-green.vercel.app" }],
   },
   {
     title: "ResQMesh",
     subtitle: "Offline disaster SOS network · Techspire Social Hackathon",
-    problem: "When towers and internet fail in a disaster, trapped people can't call for help and rescue teams can't see who needs them first.",
+    problem:
+      "When towers and internet fail in a disaster, trapped people can't call for help and rescue teams can't see who needs them first.",
     built: [
       "SOS API that runs offline on a laptop at the rescue HQ with SQLite and syncs to a cloud copy over HTTPS when internet returns; Prisma also supports PostgreSQL, MySQL and SQL Server",
       "Live command dashboard, mesh-node health and rescue-team app over Socket.IO, with automatic priority for trapped and medical alerts",
       "Security: per-SOS device tokens, hashed node API keys, JWT roles, strict Zod validation, anonymised drone device IDs; 9 automated tests",
     ],
-    tags: ["TypeScript", "Node.js", "Express", "Prisma", "SQLite", "PostgreSQL", "Socket.IO", "Zod", "Vitest"],
+    tags: [
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "SQLite",
+      "PostgreSQL",
+      "Socket.IO",
+      "Zod",
+      "Vitest",
+    ],
     status: "Working prototype · runs offline",
     repoUrl: "https://github.com/Amulpappu/ResQMesh",
-    image: og("ResQMesh"),
   },
   {
     title: "Manjummel",
@@ -110,19 +118,14 @@ const projects: Project[] = [
     tags: ["Python", "discord.py", "Pillow"],
     status: "Working bot",
     repoUrl: "https://github.com/Amulpappu/Manjummel",
-    image: og("Manjummel"),
   },
   {
     title: "AgriGuard",
     problem: "Indian farmers lack quick access to crop disease screening.",
-    built: [
-      "AI crop disease detection",
-      "Crop health monitoring for farmers",
-    ],
+    built: ["AI crop disease detection", "Crop health monitoring for farmers"],
     tags: ["Next.js", "FastAPI", "Supabase", "Tailwind", "AI/ML"],
     status: "Prototype · in development",
     repoUrl: "https://github.com/Amulpappu/AgriGuard",
-    image: og("AgriGuard"),
   },
   {
     title: "SpendWise",
@@ -135,7 +138,6 @@ const projects: Project[] = [
     tags: ["Kotlin", "Android", "Firebase Auth"],
     status: "Android app (APK)",
     repoUrl: "https://github.com/Amulpappu/SpendWise",
-    image: og("SpendWise"),
   },
   {
     title: "Moonlight ML Workshop",
@@ -146,24 +148,25 @@ const projects: Project[] = [
     ],
     tags: ["ml5.js", "p5.js", "JavaScript"],
     status: "Workshop projects",
-    image: og("MoonLight-Machine-Learning-Workshop"),
     links: [
       { label: "Image", url: "https://github.com/Amulpappu/MoonLight-Machine-Learning-Workshop" },
-      { label: "Audio", url: "https://github.com/Amulpappu/MoonLight-Machine-Learning-Workshop-Audio-" },
-      { label: "Pose", url: "https://github.com/Amulpappu/MoonLight-Machine-Learning-Workshop-Pose-" },
+      {
+        label: "Audio",
+        url: "https://github.com/Amulpappu/MoonLight-Machine-Learning-Workshop-Audio-",
+      },
+      {
+        label: "Pose",
+        url: "https://github.com/Amulpappu/MoonLight-Machine-Learning-Workshop-Pose-",
+      },
     ],
   },
   {
     title: "Gamer Portfolio",
     problem: "A personal site that feels like a game, not a résumé.",
-    built: [
-      "Gaming-themed portfolio with a terminal intro",
-      "Live Discord/Steam status",
-    ],
+    built: ["Gaming-themed portfolio with a terminal intro", "Live Discord/Steam status"],
     tags: ["HTML", "CSS", "JavaScript"],
     status: "Live on Vercel",
     repoUrl: "https://github.com/Amulpappu/Designer",
-    image: og("Designer"),
     links: [{ label: "Live", url: "https://designer-coral.vercel.app" }],
   },
 ];
@@ -171,18 +174,18 @@ const projects: Project[] = [
 export const site = {
   name: "Lohith K",
   monogram: "LK",
-  chips: ["Cyber Security", "Full-stack", "Python · TypeScript · Kotlin"],
-  headline: "Lohith K — building secure, useful things with code & AI.",
+  /** The 3D picture above it already shows the name. */
+  headline: "Building secure, useful things with code & AI.",
   subline:
     "First-year B.E. CSE (Cyber Security) student at Rathinam Technical Campus. I build Discord bots, admin dashboards, AI tools and full-stack apps.",
   status: "Available for internships & hackathons",
   /** Link to your résumé PDF. Leave empty to hide the Résumé button. */
   resumeUrl: "/Lohith_K_Resume.pdf",
-  tiles: [
+  facts: [
     // Counts itself from the projects list above, so it stays right when you add a project.
-    { label: "Shipped projects", value: `${projects.length} projects on GitHub` },
+    { label: "Projects", value: `${projects.length} projects on GitHub` },
     { label: "Currently", value: "B.E. CSE (Cyber Security), Year 1" },
-    { label: "Based in Coimbatore, IN", value: "Open to internships & remote" },
+    { label: "Based in", value: "Coimbatore, India. Open to internships and remote work" },
   ],
   about:
     "I'm a first-year Cyber Security student in Coimbatore who likes turning ideas into shipped software — from Discord automation and admin dashboards to Android apps and AI tools. I'm interested in security, AI and building things people actually use.",
@@ -201,9 +204,45 @@ export const site = {
   projects,
   skills: [
     { group: "Software development", items: ["Python", "TypeScript", "JavaScript", "Kotlin"] },
-    { group: "Web", items: ["React", "Next.js", "Vite", "Tailwind", "Node.js", "Express", "FastAPI", "Flask", "HTML/CSS"] },
-    { group: "AI & automation", items: ["ml5.js", "Teachable Machine", "OCR", "Discord bots (discord.py)", "Google Sheets API"] },
-    { group: "Data & cloud", items: ["PostgreSQL", "SQLite", "Prisma", "Socket.IO", "Firebase", "Supabase", "Docker", "Vercel", "Render", "Oracle"] },
+    {
+      group: "Web",
+      items: [
+        "React",
+        "Next.js",
+        "Vite",
+        "Tailwind",
+        "Node.js",
+        "Express",
+        "FastAPI",
+        "Flask",
+        "HTML/CSS",
+      ],
+    },
+    {
+      group: "AI & automation",
+      items: [
+        "ml5.js",
+        "Teachable Machine",
+        "OCR",
+        "Discord bots (discord.py)",
+        "Google Sheets API",
+      ],
+    },
+    {
+      group: "Data & cloud",
+      items: [
+        "PostgreSQL",
+        "SQLite",
+        "Prisma",
+        "Socket.IO",
+        "Firebase",
+        "Supabase",
+        "Docker",
+        "Vercel",
+        "Render",
+        "Oracle",
+      ],
+    },
     { group: "Productivity", items: ["Microsoft Excel", "Google Sheets", "Spreadsheets"] },
     { group: "Creative tools", items: ["Blender", "After Effects", "Runway"] },
     { group: "Focus area", items: ["Cyber Security (student)"] },
@@ -214,7 +253,11 @@ export const site = {
       detail: "SkillPath AI · solo · AI evaluation 95.99/100",
       status: "Top 10 of 572",
     },
-    { title: "Seva First Innovation Challenge (SFIC)", detail: "AgriGuard", status: "Under review" },
+    {
+      title: "Seva First Innovation Challenge (SFIC)",
+      detail: "AgriGuard",
+      status: "Under review",
+    },
     {
       title: "Vishwakarma Awards 2026–27",
       detail: "CurrentGuard AI · Sustainable Energy · Smart Grids",
