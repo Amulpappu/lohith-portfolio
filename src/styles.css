@@ -124,8 +124,14 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  --x: 72%;
-  --y: 40%;
+}
+/* The same stone again, above the page but only behind the top bar. The bar looks see-through, and text fades out before it reaches the menu. */
+.stone-top {
+  z-index: 40;
+  background: var(--background);
+  clip-path: inset(0 0 calc(100% - 5.5rem) 0);
+  mask-image: linear-gradient(#000 3.75rem, transparent 5.5rem);
+  -webkit-mask-image: linear-gradient(#000 3.75rem, transparent 5.5rem);
 }
 .stone > * {
   position: absolute;
@@ -137,19 +143,23 @@
   -webkit-mask: url(/bg/cracks.webp) center / cover no-repeat;
 }
 .stone-light {
-  background: radial-gradient(circle 34rem at var(--x) var(--y), var(--light), transparent);
+  background: radial-gradient(
+    circle 34rem at var(--x, 72%) var(--y, 40%),
+    var(--light),
+    transparent
+  );
 }
 .stone-glow {
   background: url(/bg/cracks-glow.webp) center / cover no-repeat;
   opacity: var(--glow);
   mask-image: radial-gradient(
-    circle 24rem at var(--x) var(--y),
+    circle 24rem at var(--x, 72%) var(--y, 40%),
     #000 5%,
     rgb(0 0 0 / 0.45) 45%,
     transparent
   );
   -webkit-mask-image: radial-gradient(
-    circle 24rem at var(--x) var(--y),
+    circle 24rem at var(--x, 72%) var(--y, 40%),
     #000 5%,
     rgb(0 0 0 / 0.45) 45%,
     transparent
@@ -161,13 +171,13 @@
   .stone-glow {
     opacity: calc(var(--glow) * 0.65);
     mask-image: radial-gradient(
-      circle 15rem at var(--x) var(--y),
+      circle 15rem at var(--x, 72%) var(--y, 40%),
       #000 5%,
       rgb(0 0 0 / 0.4) 50%,
       transparent
     );
     -webkit-mask-image: radial-gradient(
-      circle 15rem at var(--x) var(--y),
+      circle 15rem at var(--x, 72%) var(--y, 40%),
       #000 5%,
       rgb(0 0 0 / 0.4) 50%,
       transparent

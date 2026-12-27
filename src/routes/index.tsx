@@ -66,11 +66,10 @@ function useHeroWipe() {
 }
 
 /** Cracked stone behind the page. The light follows the mouse, or the scroll on touch screens. */
-function StoneBackground() {
-  const ref = useRef<HTMLDivElement>(null);
+function StoneBackground({ behindBar }: { behindBar: boolean }) {
   useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+    const el = document.documentElement;
     const mouse = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches;
     const w = () => window.innerWidth;
     const h = () => window.innerHeight;
@@ -101,12 +100,24 @@ function StoneBackground() {
       window.removeEventListener("scroll", scroll);
     };
   }, []);
-  return (
-    <div ref={ref} className="stone" aria-hidden>
+  const layers = (
+    <>
       <div className="stone-light" />
       <div className="stone-cracks" />
       <div className="stone-glow" />
-    </div>
+    </>
+  );
+  return (
+    <>
+      <div className="stone" aria-hidden>
+        {layers}
+      </div>
+      {behindBar && (
+        <div className="stone stone-top" aria-hidden>
+          {layers}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -272,7 +283,7 @@ export function Index() {
   const wrap = "mx-auto max-w-[1240px] px-5 md:px-10";
   return (
     <div className="min-h-screen">
-      <StoneBackground />
+      <StoneBackground behindBar={!overHero} />
       <a
         href="#main"
         className="sr-only z-[60] bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -280,7 +291,7 @@ export function Index() {
         Skip to content
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${overHero ? "text-[#f4f4fb]" : "border-b bg-background text-foreground"}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${overHero ? "text-[#f4f4fb]" : "text-foreground"}`}
       >
         <div className={`${wrap} flex h-16 items-center justify-between`}>
           <a href="#top" className="display text-2xl" aria-label="Lohith K, back to top">
