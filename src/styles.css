@@ -146,50 +146,52 @@
   inset: 0;
 }
 .stone-cracks {
+  will-change: transform; /* its own layer: it never changes, so it is painted once */
   background: var(--crack);
   mask: url(/bg/cracks.webp) center / cover no-repeat;
   -webkit-mask: url(/bg/cracks.webp) center / cover no-repeat;
 }
-.stone-light {
-  background: radial-gradient(
-    circle 34rem at var(--x, 72%) var(--y, 40%),
-    var(--light),
-    transparent
-  );
+/* The light and the glow are fixed-size discs that only slide around. Nothing is repainted while they move. */
+.stone > .stone-light,
+.stone > .stone-glow {
+  --r: 24rem;
+  inset: 0 auto auto 0;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  transform: translate3d(calc(var(--x, 72vw) - var(--r)), calc(var(--y, 40vh) - var(--r)), 0);
+  will-change: transform;
 }
-.stone-glow {
-  background: url(/bg/cracks-glow.webp) center / cover no-repeat;
+.stone > .stone-light {
+  --r: 34rem;
+  background: radial-gradient(circle closest-side, var(--light), transparent);
+}
+.stone > .stone-glow {
+  overflow: hidden;
   opacity: var(--glow);
-  mask-image: radial-gradient(
-    circle 24rem at var(--x, 72%) var(--y, 40%),
-    #000 5%,
-    rgb(0 0 0 / 0.45) 45%,
-    transparent
-  );
+  mask-image: radial-gradient(circle closest-side, #000 5%, rgb(0 0 0 / 0.45) 45%, transparent);
   -webkit-mask-image: radial-gradient(
-    circle 24rem at var(--x, 72%) var(--y, 40%),
+    circle closest-side,
     #000 5%,
     rgb(0 0 0 / 0.45) 45%,
     transparent
   );
 }
-
+/* slides the opposite way, so the cracks themselves stay in place */
+.stone-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100vw;
+  height: 100vh;
+  background: url(/bg/cracks-glow.webp) center / cover no-repeat;
+  transform: translate3d(calc(var(--r) - var(--x, 72vw)), calc(var(--r) - var(--y, 40vh)), 0);
+  will-change: transform;
+}
 /* Phones: text covers the whole width, so the glow is softer and smaller. */
 @media (max-width: 767px) {
-  .stone-glow {
+  .stone > .stone-glow {
+    --r: 15rem;
     opacity: calc(var(--glow) * 0.65);
-    mask-image: radial-gradient(
-      circle 15rem at var(--x, 72%) var(--y, 40%),
-      #000 5%,
-      rgb(0 0 0 / 0.4) 50%,
-      transparent
-    );
-    -webkit-mask-image: radial-gradient(
-      circle 15rem at var(--x, 72%) var(--y, 40%),
-      #000 5%,
-      rgb(0 0 0 / 0.4) 50%,
-      transparent
-    );
   }
 }
 
@@ -285,8 +287,8 @@
     0 100%,
     0 var(--cut)
   );
-  --mx: 88%;
-  --my: 0%;
+  --mx: 60rem;
+  --my: 0rem;
   --rx: 8deg;
   --ry: -19deg;
   --tint-text: color-mix(in srgb, var(--tint) 58%, var(--foreground));
@@ -298,6 +300,7 @@
   inset: 0;
   z-index: -1;
   clip-path: var(--shape);
+  overflow: hidden; /* keeps the sliding light from widening the page */
 }
 /* the icy thickness under the slab */
 .slab > .slab-side {
@@ -312,35 +315,47 @@
 }
 /* the lit edge: always bright at one corner, and near the mouse */
 .slab > .slab-edge {
-  background:
-    radial-gradient(
-      circle 26rem at var(--mx) var(--my),
-      color-mix(in srgb, var(--tint) 45%, #fff),
-      var(--tint) 40%,
-      transparent
-    ),
-    linear-gradient(
-      160deg,
-      color-mix(in srgb, var(--tint) 60%, var(--border)),
-      var(--border) 45%,
-      color-mix(in srgb, var(--tint) 70%, var(--border))
-    );
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--tint) 60%, var(--border)),
+    var(--border) 45%,
+    color-mix(in srgb, var(--tint) 70%, var(--border))
+  );
 }
 /* the stone face */
 .slab > .slab-face {
   inset: 2px;
   background:
     radial-gradient(
-      circle 24rem at var(--mx) var(--my),
-      color-mix(in srgb, var(--tint) 20%, transparent),
-      transparent
-    ),
-    radial-gradient(
       ellipse 60% 85% at 82% 45%,
       color-mix(in srgb, var(--tint) 34%, transparent),
       transparent
     ),
     var(--card);
+}
+/* the light under the mouse: a disc that slides, one for the edge and one for the face */
+.slab > .slab-edge::before,
+.slab > .slab-face::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 52rem;
+  height: 52rem;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--tint) 45%, #fff),
+    var(--tint) 40%,
+    transparent
+  );
+  transform: translate3d(calc(var(--mx) - 26rem), calc(var(--my) - 26rem), 0);
+  will-change: transform;
+}
+.slab > .slab-face::before {
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--tint) 20%, transparent),
+    transparent
+  );
 }
 .slab > .slab-face::after {
   content: "";
@@ -358,6 +373,7 @@
   perspective: 1300px;
 }
 .shot3d-body {
+  will-change: transform;
   position: relative;
   transform-style: preserve-3d;
   transform: rotateX(var(--rx)) rotateY(var(--ry));

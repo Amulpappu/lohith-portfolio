@@ -76,7 +76,8 @@ function useHeroWipe() {
 function StoneBackground({ behindBar }: { behindBar: boolean }) {
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
-    const el = document.documentElement;
+    // Only the background layers get the position, so the rest of the page is never restyled.
+    const lit = (sel: string) => document.querySelectorAll<HTMLElement>(sel);
     const mouse = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches;
     const w = () => window.innerWidth;
     const h = () => window.innerHeight;
@@ -86,8 +87,10 @@ function StoneBackground({ behindBar }: { behindBar: boolean }) {
     const step = () => {
       at.x += (to.x - at.x) * 0.1;
       at.y += (to.y - at.y) * 0.1;
-      el.style.setProperty("--x", `${at.x.toFixed(1)}px`);
-      el.style.setProperty("--y", `${at.y.toFixed(1)}px`);
+      for (const el of lit(".stone")) {
+        el.style.setProperty("--x", `${at.x.toFixed(0)}px`);
+        el.style.setProperty("--y", `${at.y.toFixed(0)}px`);
+      }
       raf = Math.abs(to.x - at.x) + Math.abs(to.y - at.y) > 0.5 ? requestAnimationFrame(step) : 0;
     };
     const go = (x: number, y: number) => {
