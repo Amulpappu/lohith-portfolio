@@ -57,7 +57,7 @@ describe("Project links", () => {
     );
   });
 
-  it("shows Moonlight's three repo links and Gamer Portfolio's live link", () => {
+  it("shows Moonlight's three repo links, and only the code link for Gamer Portfolio", () => {
     render(<Index />);
 
     const moonlight = screen
@@ -76,8 +76,7 @@ describe("Project links", () => {
     const gamer = screen
       .getByRole("heading", { name: "Gamer Portfolio" })
       .closest("article") as Element;
-    expect(gamer).toHaveTextContent("Live");
-    expect(gamer.querySelector('a[href="https://designer-coral.vercel.app"]')).not.toBeNull();
+    expect(gamer.querySelectorAll("a").length).toBe(1);
     expect(gamer.querySelector('a[href="https://github.com/Amulpappu/Designer"]')).not.toBeNull();
   });
 

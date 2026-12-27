@@ -177,10 +177,9 @@ const projects: Project[] = [
     problem: "A personal site that feels like a game, not a résumé.",
     built: ["Gaming-themed portfolio with a terminal intro", "Live Discord/Steam status"],
     tags: ["HTML", "CSS", "JavaScript"],
-    status: "Live on Vercel",
+    status: "Single-page site",
     repoUrl: "https://github.com/Amulpappu/Designer",
     tint: "#ff3d4a",
-    links: [{ label: "Live", url: "https://designer-coral.vercel.app" }],
   },
 ];
 
