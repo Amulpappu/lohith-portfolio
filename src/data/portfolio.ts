@@ -211,6 +211,12 @@ export const skillIcons: Record<string, { file: string; mono?: boolean }> = {
   Blender: { file: "blender" },
   "After Effects": { file: "after-effects" },
   Runway: { file: "runway", mono: true },
+  Claude: { file: "claude" },
+  Gemini: { file: "gemini" },
+  Antigravity: { file: "antigravity" },
+  "Google AI Studio": { file: "ai-studio", mono: true },
+  Lovable: { file: "lovable" },
+  Ollama: { file: "ollama", mono: true },
   "Cyber Security (student)": { file: "shield", mono: true },
 };
 
@@ -273,6 +279,10 @@ export const site = {
       ],
     },
     {
+      group: "AI tools",
+      items: ["Claude", "Gemini", "Antigravity", "Google AI Studio", "Lovable", "Ollama", "Runway"],
+    },
+    {
       group: "Data & cloud",
       items: [
         "PostgreSQL",
@@ -288,7 +298,7 @@ export const site = {
       ],
     },
     { group: "Productivity", items: ["Microsoft Excel", "Google Sheets", "Spreadsheets"] },
-    { group: "Creative tools", items: ["Blender", "After Effects", "Runway"] },
+    { group: "Creative tools", items: ["Blender", "After Effects"] },
     { group: "Focus area", items: ["Cyber Security (student)"] },
   ],
   achievements: [
