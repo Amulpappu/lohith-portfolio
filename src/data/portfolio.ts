@@ -171,6 +171,49 @@ const projects: Project[] = [
   },
 ];
 
+/**
+ * Icon for each skill, from public/icons. `mono` icons are one colour and follow the theme.
+ * A skill that isn't listed here still shows, with its name only.
+ */
+export const skillIcons: Record<string, { file: string; mono?: boolean }> = {
+  Python: { file: "python" },
+  TypeScript: { file: "typescript" },
+  JavaScript: { file: "javascript" },
+  Kotlin: { file: "kotlin" },
+  React: { file: "react" },
+  "Next.js": { file: "nextjs", mono: true },
+  Vite: { file: "vite" },
+  Tailwind: { file: "tailwind" },
+  "Node.js": { file: "nodejs" },
+  Express: { file: "express", mono: true },
+  FastAPI: { file: "fastapi" },
+  Flask: { file: "flask", mono: true },
+  HTML: { file: "html" },
+  CSS: { file: "css" },
+  "ml5.js": { file: "neural-net", mono: true },
+  "Teachable Machine": { file: "camera-learn", mono: true },
+  OCR: { file: "ocr", mono: true },
+  "Discord bots (discord.py)": { file: "discord" },
+  "Google Sheets API": { file: "google-sheets" },
+  PostgreSQL: { file: "postgresql" },
+  SQLite: { file: "sqlite" },
+  Prisma: { file: "prisma", mono: true },
+  "Socket.IO": { file: "socket-io", mono: true },
+  Firebase: { file: "firebase" },
+  Supabase: { file: "supabase" },
+  Docker: { file: "docker" },
+  Vercel: { file: "vercel", mono: true },
+  Render: { file: "render", mono: true },
+  Oracle: { file: "oracle" },
+  "Microsoft Excel": { file: "excel" },
+  "Google Sheets": { file: "google-sheets" },
+  Spreadsheets: { file: "spreadsheet", mono: true },
+  Blender: { file: "blender" },
+  "After Effects": { file: "after-effects" },
+  Runway: { file: "runway", mono: true },
+  "Cyber Security (student)": { file: "shield", mono: true },
+};
+
 export const site = {
   name: "Lohith K",
   monogram: "LK",
@@ -215,7 +258,8 @@ export const site = {
         "Express",
         "FastAPI",
         "Flask",
-        "HTML/CSS",
+        "HTML",
+        "CSS",
       ],
     },
     {

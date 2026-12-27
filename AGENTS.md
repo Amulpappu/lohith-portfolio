@@ -18,7 +18,7 @@ This is Lohith K's personal portfolio. It's one page built with TanStack Start, 
    - `links` (optional): extra real links, such as `{ label: "Live", url: "https://..." }` for a deployed site.
 3. **Order:** put the strongest project first, and keep all projects with a `shot` before the ones without. Leave "Jiraiya Bot Monitor" first unless told otherwise.
 4. **Layout:** the page places cards by itself. On a laptop the large cards are 620px tall, so keep `built` to 3 short bullets and check that nothing is cut off.
-5. **Skills:** if the project uses a language or tool that isn't in `skills` yet, add it to the right group.
+5. **Skills:** if the project uses a language or tool that isn't in `skills` yet, add it to the right group, then add its icon: save the official SVG in `public/icons/` and list it in `skillIcons` (`mono: true` for one-colour logos, so they show in both themes). Never draw a fake logo.
 
 ## Résumé
 

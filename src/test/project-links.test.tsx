@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { site } from "@/data/portfolio";
+import { site, skillIcons } from "@/data/portfolio";
 import { Index } from "@/routes/index";
 
 const PROFILE = "https://github.com/Amulpappu";
@@ -18,7 +19,13 @@ describe("Project links", () => {
     );
     expect(titles).toEqual(site.projects.map((p) => p.title));
     expect(titles[0]).toBe("Jiraiya Bot Monitor");
-    for (const gone of ["CurrentGuard AI", "Smart Solar Parking Roof", "IndiaSkills 2026–27", "AGRIGUARD", "SaaS Platform"]) {
+    for (const gone of [
+      "CurrentGuard AI",
+      "Smart Solar Parking Roof",
+      "IndiaSkills 2026–27",
+      "AGRIGUARD",
+      "SaaS Platform",
+    ]) {
       expect(document.querySelector("#projects")).not.toHaveTextContent(gone);
     }
   });
@@ -102,9 +109,29 @@ describe("Honest content", () => {
     expect(document.querySelector("#skills")).toHaveTextContent("Microsoft Excel");
     expect(document.querySelector("#skills")).toHaveTextContent("Spreadsheets");
   });
+  it("has an icon file for every skill, and shows the name with it", () => {
+    render(<Index />);
+    for (const s of site.skills.flatMap((g) => g.items)) {
+      const icon = skillIcons[s];
+      expect(icon, s).toBeDefined();
+      expect(existsSync(`public/icons/${icon?.file}.svg`), s).toBe(true);
+      expect(document.querySelector("#skills")).toHaveTextContent(s);
+    }
+  });
   it("shows the exact status labels and never claims a win", () => {
     render(<Index />);
-    for (const s of ["Deployed (Render)", "Working bot", "Prototype · in development", "Android app (APK)", "Workshop projects", "Live on Vercel", "Under review", "Reached Level 2", "Participated (24-hour hackathon)", "Top 10 of 572"]) {
+    for (const s of [
+      "Deployed (Render)",
+      "Working bot",
+      "Prototype · in development",
+      "Android app (APK)",
+      "Workshop projects",
+      "Live on Vercel",
+      "Under review",
+      "Reached Level 2",
+      "Participated (24-hour hackathon)",
+      "Top 10 of 572",
+    ]) {
       expect(document.body).toHaveTextContent(s);
     }
     for (const gone of ["IndiaSkills"]) {

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { site, type Project } from "@/data/portfolio";
+import { site, skillIcons, type Project } from "@/data/portfolio";
 
 const TITLE = "Lohith K — Software Engineer · Cyber Security Student";
 const DESC =
@@ -182,6 +182,32 @@ function Built({ items }: { items: string[] }) {
         <li key={b}>{b}</li>
       ))}
     </ul>
+  );
+}
+
+/** Decorative: the skill's name is always written under it. */
+function SkillIcon({ name }: { name: string }) {
+  const icon = skillIcons[name];
+  if (!icon) return null;
+  const src = `/icons/${icon.file}.svg`;
+  return icon.mono ? (
+    <span
+      aria-hidden
+      className="h-11 w-11 bg-current"
+      style={{
+        mask: `url(${src}) center / contain no-repeat`,
+        WebkitMask: `url(${src}) center / contain no-repeat`,
+      }}
+    />
+  ) : (
+    <img
+      src={src}
+      alt=""
+      width={44}
+      height={44}
+      loading="lazy"
+      className="h-11 w-11 object-contain"
+    />
   );
 }
 
@@ -382,10 +408,22 @@ export function Index() {
             {site.skills.map((g) => (
               <div
                 key={g.group}
-                className="grid gap-1 border-b py-5 md:grid-cols-[280px_1fr] md:gap-8"
+                className="grid gap-5 border-b py-8 md:grid-cols-[220px_1fr] md:gap-8"
               >
                 <dt className="text-muted-foreground">{g.group}</dt>
-                <dd className="text-xl leading-snug">{g.items.join(", ")}</dd>
+                <dd>
+                  <ul className="grid grid-cols-[repeat(auto-fill,minmax(5.75rem,1fr))] gap-x-3 gap-y-7">
+                    {g.items.map((s) => (
+                      <li
+                        key={s}
+                        className="flex flex-col items-center gap-3 text-center text-[0.95rem] leading-tight"
+                      >
+                        <SkillIcon name={s} />
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
             ))}
           </dl>
