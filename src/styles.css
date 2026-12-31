@@ -1,439 +1,1447 @@
 @import "tailwindcss" source(none);
 @source "../src";
-@import "@fontsource-variable/grenze-gotisch";
 @import "@fontsource-variable/hanken-grotesk";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
-  --font-display: "Grenze Gotisch Variable", "Hanken Grotesk Variable", serif;
-  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--accent);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: #fff;
+  --color-muted-foreground: var(--mute);
+  --color-border: #d4d8db;
+  --color-input: #d4d8db;
+  --color-accent: #e2e5e7;
 }
 
-/* Light = the grey clay model. Dark = the finished render. */
 :root {
-  --background: #e4e5e3;
-  --foreground: #16152e;
-  --card: #f1f2f0;
-  --primary: #16152e;
-  --primary-foreground: #f4f4fb;
-  --muted: #d6d8d5;
-  --muted-foreground: #53546a;
-  --accent: #c4005f;
-  --accent-foreground: #ffffff;
-  --border: #c3c5c3;
-  --input: #c3c5c3;
-  --crack: rgb(40 42 60 / 0.2);
-  --light: rgb(255 255 255 / 0.6);
-  --glow: 0.55;
-  --ice-1: #f6f7fb;
-  --ice-2: #9fb4d6;
-  --slab-crack: 0.22;
-  --slab-button: #d3d6de;
+  --ink: #16181d;
+  --paper: #f0f2f3;
+  --mute: #5a6068;
+  --lime: #dfe83a;
+  --studio: #a9abad;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-.dark {
-  --background: #08081c;
-  --foreground: #ecebfb;
-  --card: #12122e;
-  --primary: #ecebfb;
-  --primary-foreground: #0c0b22;
-  --muted: #1b1b3d;
-  --muted-foreground: #a7a8cb;
-  --accent: #ff5cae;
-  --accent-foreground: #0c0b22;
-  --border: #26274f;
-  --input: #26274f;
-  --crack: rgb(120 125 220 / 0.2);
-  --light: rgb(52 48 170 / 0.3);
-  --glow: 0.6;
-  --ice-1: #e6dcff;
-  --ice-2: #5b8fe0;
-  --slab-crack: 0.3;
-  --slab-button: #2b2c5c;
-}
-
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-  }
-  html {
-    background-color: var(--color-background);
+    background: var(--paper);
   }
   body {
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
+    color: var(--ink);
+    font-family: "Hanken Grotesk Variable", system-ui, sans-serif;
     font-size: 1.0625rem;
+    font-weight: 450;
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: var(--lime);
+    color: var(--ink);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
   }
 }
-
-@utility display {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-/* Cut corners, like the carved letters. Painted on ::before so focus rings are never clipped. */
-@utility cut {
+/* ---------- Greeting ---------- */
+.intro {
+  position: fixed;
+  inset: 0 0 -14vh;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding-bottom: 14vh;
+  background: var(--ink);
+  color: #fff;
+  clip-path: ellipse(160% 100% at 50% 0%);
+  transition:
+    transform 0.95s cubic-bezier(0.76, 0, 0.24, 1),
+    clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s 0.95s;
+}
+.intro-up {
+  transform: translateY(-105%);
+  clip-path: ellipse(75% 100% at 50% 0%);
+  visibility: hidden;
+}
+.intro p {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.3;
+}
+.intro span {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+/* ---------- Top bar ---------- */
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem clamp(1.25rem, 2.6vw, 2.6rem);
+  color: #fff;
+  font-weight: 500;
+}
+.bar a {
+  transition: translate 0.5s var(--ease);
+}
+.bar nav {
+  display: flex;
+  gap: clamp(1.2rem, 2.6vw, 2.6rem);
+}
+.bar nav a {
+  position: relative;
+  padding: 0.4rem 0;
+}
+.bar nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(-50%) scale(0);
+  transition: transform 0.35s var(--ease);
+}
+.bar nav a:hover::after {
+  transform: translateX(-50%) scale(1);
+}
+/* "© Code by Lohith" slides along to show "© Lohith K" */
+.logo {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.4rem 0;
+}
+.logo-c {
+  transition: rotate 0.7s var(--ease);
+}
+.logo:hover .logo-c {
+  rotate: 360deg;
+}
+.logo-win {
+  overflow: hidden;
+}
+.logo-run {
+  display: flex;
+  transition: transform 0.7s var(--ease);
+}
+.logo-run b {
+  font-weight: inherit;
+  white-space: nowrap;
+}
+.logo-run b:last-child {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.logo:hover .logo-run {
+  transform: translateX(-4.35rem);
+}
+.logo:hover .logo-run b:last-child {
+  opacity: 1;
+}
+
+/* ---------- First screen ---------- */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(#a7a9ab, #a3a6a9);
+}
+.hero-me {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(90deg, transparent, #000 17% 83%, transparent);
+}
+/* Darkens the studio a little away from the face, so white text is easy to read. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(22 24 29 / 0.3), transparent 22%),
+    radial-gradient(ellipse 46% 90% at 50% 36%, transparent 45%, rgb(22 24 29 / 0.26) 100%);
+}
+.hero-place,
+.hero-role,
+.hero-line {
+  z-index: 1;
+}
+.hero-place {
+  position: absolute;
+  top: 46%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.8rem 0.8rem 0.8rem clamp(1.25rem, 2.6vw, 2.6rem);
+  border-radius: 0 5rem 5rem 0;
+  background: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+.globe {
+  position: relative;
+  width: 3.9rem;
+  height: 3.9rem;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.globe::before,
+.globe i {
+  content: "";
+  position: absolute;
+  inset: 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+.globe::after {
+  content: "";
+  position: absolute;
+  inset: 50% 1.1rem auto;
+  border-top: 1.5px solid var(--ink);
+}
+.globe i {
+  animation: turn 6s linear infinite;
+}
+.globe i:nth-child(2) {
+  animation-delay: -2s;
+}
+.globe i:nth-child(3) {
+  animation-delay: -4s;
+}
+@keyframes turn {
+  from {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(-1);
+  }
+}
+.hero-role {
+  position: absolute;
+  top: 44%;
+  left: 70%;
+  font-size: clamp(1.25rem, 2.1vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.hero-role svg {
+  width: 1.6rem;
+  margin-bottom: 1.6rem;
+}
+.hero-line {
+  position: absolute;
+  inset: auto 0 3vh;
+}
+.hero-line > div {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.hero-line span {
+  font-size: clamp(8rem, 17.5vw, 24rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+/* ---------- Statement ---------- */
+.say-wrap {
   position: relative;
   isolation: isolate;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--cut-bg, var(--primary));
-    clip-path: polygon(
-      12px 0,
-      100% 0,
-      100% calc(100% - 12px),
-      calc(100% - 12px) 100%,
-      0 100%,
-      0 12px
-    );
-    transition: background-color 0.2s;
-  }
-  &:hover::before {
-    background: var(--cut-hover, var(--accent));
+  overflow: hidden;
+}
+.ribbon {
+  mask-image: linear-gradient(transparent, #000 14%);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.ribbon path {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 34;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+.say {
+  display: grid;
+  gap: 3rem;
+  align-items: end;
+  max-width: 1240px;
+  margin: auto;
+  padding: clamp(6rem, 14vw, 12rem) clamp(1.25rem, 4vw, 4rem) clamp(5rem, 10vw, 9rem);
+}
+.say p {
+  font-size: clamp(1.8rem, 3.3vw, 3.2rem);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.round {
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  width: 10.5rem;
+  height: 10.5rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  transition:
+    translate 0.5s var(--ease),
+    background-color 0.3s,
+    color 0.3s;
+}
+.round:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+@media (min-width: 860px) {
+  .say {
+    grid-template-columns: 1fr auto;
+    gap: 7rem;
   }
 }
 
-/* ---------- Page background: cracked stone that lights up near the pointer ---------- */
-.stone {
+/* ---------- 3D keys ---------- */
+.keys {
+  margin: 0 clamp(0.75rem, 3vw, 3rem);
+}
+.keys canvas {
+  display: block;
+  width: 100%;
+  height: min(78svh, 46rem);
+  border-radius: 1.4rem;
+  background: #24272e;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.keys figcaption {
+  padding: 1.1rem 0;
+  color: var(--mute);
+  text-align: center;
+}
+
+/* ---------- Work ---------- */
+.work {
+  padding: clamp(6rem, 12vw, 11rem) clamp(0.75rem, 3vw, 3rem) clamp(6rem, 11vw, 11rem);
+}
+.work-grid {
+  display: grid;
+  gap: 4rem 1.6rem;
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+}
+.work-pic {
+  display: block;
+  overflow: hidden;
+  border-radius: 1.2rem;
+  background: color-mix(in oklab, var(--tint) 34%, #e4e7e9);
+  padding: clamp(1.4rem, 3.4vw, 3.4rem) clamp(1.4rem, 3.4vw, 3.4rem) 0;
+  aspect-ratio: 16 / 10.6;
+}
+.work-pic img {
+  width: 100%;
+  border-radius: 0.7rem 0.7rem 0 0;
+  transition: transform 0.9s var(--ease);
+}
+.work-pic:hover img {
+  transform: scale(1.035);
+}
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  margin-top: 1.4rem;
+}
+.work h3 {
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.work-head span,
+.more-status {
+  color: var(--mute);
+}
+.work-grid article > :not(.work-pic) {
+  padding-inline: 0.4rem;
+}
+.work-grid article > p {
+  margin-top: 0.6rem;
+  max-width: 46ch;
+  color: var(--mute);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+}
+.links a,
+.end-links a,
+.end footer a {
+  padding: 0.35rem 0;
+  color: var(--ink);
+  font-weight: 550;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.25rem) / 100% 1.5px
+    no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+.links a:hover,
+.end-links a:hover,
+.end footer a:hover {
+  background-size: 0 1.5px;
+  background-position: 100% calc(100% - 0.25rem);
+}
+.more {
+  margin-top: clamp(5rem, 9vw, 9rem);
+  padding-inline: clamp(0.4rem, 1vw, 1rem);
+}
+.more-title {
+  padding-bottom: 1.4rem;
+  color: var(--mute);
+}
+.more article {
+  display: grid;
+  gap: 0.9rem 3rem;
+  padding: 2rem 0;
+  border-top: 1px solid #d0d5d8;
+}
+.more-status {
+  margin-top: 0.3rem;
+}
+
+@media (min-width: 820px) {
+  .work-grid {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 5.5rem;
+  }
+}
+.view {
+  position: fixed;
+  top: -3rem;
+  left: -3rem;
+  z-index: 30;
+  pointer-events: none;
+}
+.view span {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 600;
+  scale: 0;
+  transition: scale 0.45s var(--ease);
+}
+.view-on span {
+  scale: 1;
+}
+
+/* ---------- Shared headings ---------- */
+.big {
+  font-size: clamp(3.4rem, 9vw, 9rem);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+/* ---------- Round menu ---------- */
+.menu button {
+  position: fixed;
+  top: 1.1rem;
+  right: 1.1rem;
+  z-index: 62;
+  display: grid;
+  place-content: center;
+  gap: 0.42rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22);
+  color: #fff;
+  cursor: pointer;
+  scale: 0;
+  transition:
+    scale 0.5s var(--ease),
+    translate 0.5s var(--ease),
+    background-color 0.3s,
+    color 0.3s;
+}
+.menu button:hover,
+.menu-open button {
+  background: var(--lime);
+  color: var(--ink);
+}
+.menu-show button {
+  scale: 1;
+}
+.menu button i {
+  width: 1.5rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.4s var(--ease);
+}
+.menu-open button i:first-child {
+  transform: translateY(0.255rem) rotate(45deg);
+}
+.menu-open button i:last-child {
+  transform: translateY(-0.255rem) rotate(-45deg);
+}
+.menu nav {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  width: min(30rem, 100vw);
+  padding: 4rem clamp(2rem, 5vw, 4.5rem);
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(2.2rem, 4.4vw, 3.3rem);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  transform: translateX(102%);
+  visibility: hidden;
+  transition:
+    transform 0.75s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s 0.75s;
+}
+.menu-open nav {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.75s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s;
+}
+.menu nav a {
+  align-self: start;
+  transition: translate 0.4s var(--ease);
+}
+.menu nav a:hover {
+  translate: 0.8rem 0;
+  color: var(--lime);
+}
+.menu-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(22 24 29 / 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.menu-open .menu-shade {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- One page colour that melts from section to section ---------- */
+.tone {
   position: fixed;
   inset: 0;
   z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
+  background: var(--paper);
 }
-/* The same stone again, above the page but only behind the top bar. The bar looks see-through, and text fades out before it reaches the menu. */
-.stone-top {
-  z-index: 40;
-  background: var(--background);
-  clip-path: inset(0 0 calc(100% - 5.5rem) 0);
-  mask-image: linear-gradient(#000 3.75rem, transparent 5.5rem);
-  -webkit-mask-image: linear-gradient(#000 3.75rem, transparent 5.5rem);
+.toned :is(.about, .skills, .deck, .wins, .end) {
+  background: transparent;
 }
-.stone > * {
-  position: absolute;
-  inset: 0;
-}
-.stone-cracks {
-  will-change: transform; /* its own layer: it never changes, so it is painted once */
-  background: var(--crack);
-  mask: url(/bg/cracks.webp) center / cover no-repeat;
-  -webkit-mask: url(/bg/cracks.webp) center / cover no-repeat;
-}
-/* The light and the glow are fixed-size discs that only slide around. Nothing is repainted while they move. */
-.stone > .stone-light,
-.stone > .stone-glow {
-  --r: 24rem;
-  inset: 0 auto auto 0;
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  transform: translate3d(calc(var(--x, 72vw) - var(--r)), calc(var(--y, 40vh) - var(--r)), 0);
-  will-change: transform;
-}
-.stone > .stone-light {
-  --r: 34rem;
-  background: radial-gradient(circle closest-side, var(--light), transparent);
-}
-.stone > .stone-glow {
-  overflow: hidden;
-  opacity: var(--glow);
-  mask-image: radial-gradient(circle closest-side, #000 5%, rgb(0 0 0 / 0.45) 45%, transparent);
-  -webkit-mask-image: radial-gradient(
-    circle closest-side,
-    #000 5%,
-    rgb(0 0 0 / 0.45) 45%,
-    transparent
-  );
-}
-/* slides the opposite way, so the cracks themselves stay in place */
-.stone-glow::before {
+.hero::before {
   content: "";
   position: absolute;
-  inset: 0 auto auto 0;
-  width: 100vw;
-  height: 100vh;
-  background: url(/bg/cracks-glow.webp) center / cover no-repeat;
-  transform: translate3d(calc(var(--r) - var(--x, 72vw)), calc(var(--r) - var(--y, 40vh)), 0);
-  will-change: transform;
-}
-/* Phones: text covers the whole width, so the glow is softer and smaller. */
-@media (max-width: 767px) {
-  .stone > .stone-glow {
-    --r: 15rem;
-    opacity: calc(var(--glow) * 0.65);
-  }
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(transparent 38%, var(--paper) 96%);
+  opacity: calc(var(--gone, 0) * 14);
 }
 
-/* ---------- Hero: clay model on the right, finished render on the left ---------- */
-@property --p {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 50%;
+/* ---------- About ---------- */
+.about {
+  position: relative;
+  margin-top: -100svh;
+  background: #000;
+  color: #fff;
 }
-.hero {
-  height: 190svh;
-  background: #05050f;
+.about-stage {
+  height: 260svh;
 }
-.hero-stage {
+.about-hold {
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 560px;
+  min-height: 40rem;
   overflow: hidden;
-  color: #f4f4fb;
-  --p: 50%;
-  animation: hero-in 1.7s cubic-bezier(0.65, 0, 0.2, 1) both;
-  animation-fill-mode: backwards;
 }
-@keyframes hero-in {
-  from {
-    --p: -10%;
-  }
-}
-.hero-layer {
+.about-hold canvas {
   position: absolute;
   inset: 0;
-}
-.hero-layer img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
 }
-.hero-clay {
-  background: #3e3f3a;
+.about-hold > :not(canvas) {
+  opacity: var(--in, 1);
 }
-.hero-render {
-  background: #05050f;
-  clip-path: polygon(0 0, calc(var(--p) + 7%) 0, calc(var(--p) - 7%) 100%, 0 100%);
-}
-.hero-seam {
+.about-hold h2 {
   position: absolute;
-  inset: 0;
-  filter: drop-shadow(0 0 10px #ff2f9e) drop-shadow(0 0 26px #ff2f9e);
-  pointer-events: none;
+  top: clamp(5rem, 11vh, 8rem);
+  right: clamp(1.25rem, 4vw, 4rem);
 }
-.hero-seam::before {
-  content: "";
+.about-text {
   position: absolute;
-  inset: 0;
-  background: #ffd3ea;
-  clip-path: polygon(
-    calc(var(--p) + 7% - 1px) 0,
-    calc(var(--p) + 7% + 1px) 0,
-    calc(var(--p) - 7% + 1px) 100%,
-    calc(var(--p) - 7% - 1px) 100%
-  );
+  right: clamp(1.25rem, 4vw, 4rem);
+  bottom: clamp(2rem, 6vh, 4rem);
+  width: min(25rem, 28vw);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
-.hero-shade {
+.about dl {
   position: absolute;
-  inset: auto 0 0;
-  height: 62%;
-  background: linear-gradient(to top, rgb(5 5 18 / 0.92) 12%, rgb(5 5 18 / 0.6) 50%, transparent);
+  left: clamp(1.25rem, 4vw, 4rem);
+  bottom: clamp(2rem, 6vh, 4rem);
+  display: grid;
+  gap: 1.3rem;
+  width: min(17rem, 22vw);
 }
-@media (max-width: 767px) {
-  .hero-layer img {
-    height: auto;
-    aspect-ratio: 4 / 5;
-    margin-top: -4vh;
-    -webkit-mask-image: linear-gradient(#000 72%, transparent);
-    mask-image: linear-gradient(#000 72%, transparent);
-  }
-  .hero-shade {
-    height: 66%;
-    background: linear-gradient(to top, rgb(5 5 18 / 0.96) 45%, transparent);
-  }
+.about dt,
+.about-study p + p {
+  color: #a3b3b0;
+}
+.about dd {
+  font-weight: 550;
+  line-height: 1.35;
+}
+.about-flat canvas {
+  display: none;
+}
+.about-study {
+  display: grid;
+  gap: 2rem 3rem;
+  padding: clamp(3rem, 6vw, 6rem) clamp(1.25rem, 4vw, 4rem);
+}
+.about-study h3 {
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  letter-spacing: -0.02em;
+}
+.about-study p:first-child {
+  font-size: 1.2rem;
+  font-weight: 550;
+  line-height: 1.35;
 }
 
-/* ---------- Projects: carved stone slabs, built like the 3D letters ---------- */
-.slab {
-  --cut: 26px;
-  --shape: polygon(
-    var(--cut) 0,
-    100% 0,
-    100% calc(100% - var(--cut)),
-    calc(100% - var(--cut)) 100%,
-    0 100%,
-    0 var(--cut)
-  );
-  --mx: 60rem;
-  --my: 0rem;
-  --rx: 8deg;
-  --ry: -19deg;
-  --tint-text: color-mix(in srgb, var(--tint) 58%, var(--foreground));
+/* ---------- Skills ---------- */
+.skills {
+  background: #000;
+  color: #fff;
+}
+.tools {
+  overflow: hidden;
+  padding: clamp(4rem, 8vw, 8rem) 0 clamp(6rem, 11vw, 11rem);
+}
+.tools .big {
+  padding: 0 clamp(1.25rem, 4vw, 4rem) clamp(3rem, 7vw, 7rem);
+}
+.tools-row {
+  display: flex;
+  width: max-content;
+  padding: clamp(1.4rem, 3vw, 2.8rem) 0;
+  will-change: transform;
+}
+.tools-row ul {
+  display: flex;
+}
+.tools-row li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: clamp(3rem, 7vw, 7.5rem);
+  font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.tools-row img,
+.tools-row i {
+  width: clamp(1.8rem, 2.6vw, 2.6rem);
+  height: clamp(1.8rem, 2.6vw, 2.6rem);
+  object-fit: contain;
+}
+.tools-row i {
+  background: currentColor;
+}
+
+/* Cards that spread out and turn over */
+.deck {
+  height: 480svh;
+  background: var(--lime);
+  color: var(--ink);
+}
+.deck-hold {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  padding-top: clamp(4.5rem, 9vh, 7rem);
+  text-align: center;
+}
+.deck-hold .big {
+  position: absolute;
+  inset: clamp(4.5rem, 10vh, 7rem) 0 auto;
+  transform: translateY(calc(var(--spread, 0) * -26vh));
+}
+.deck-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.deck-line path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 26;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--line, 1);
+}
+.cards {
+  position: absolute;
+  inset: calc(32% - var(--spread, 0) * 13%) 0 0;
+  display: grid;
+  place-items: start center;
+  perspective: 1500px;
+}
+.card {
+  --w: min(21.6vw, 25rem, 50svh);
+  --card: var(--ink);
+  grid-area: 1 / 1;
+  width: var(--w);
+  aspect-ratio: 300 / 440;
+  transform: translate3d(
+      calc(var(--i) * (0.6rem + var(--spread, 0) * (var(--w) * 1.09 - 0.6rem))),
+      calc(
+        (1 - var(--spread, 0)) * var(--i) * -0.5rem + var(--i) * var(--i) * var(--spread, 0) *
+          0.55rem
+      ),
+      calc(var(--lift, 0) * 7rem + var(--i) * 1px)
+    )
+    rotate(calc(var(--i) * (7deg - var(--spread, 0) * 4.5deg)));
+}
+.card-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--turn, 180deg));
+}
+.card-back,
+.card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.2rem;
+  backface-visibility: hidden;
+}
+.card-back {
+  background: var(--ink);
+  color: var(--lime);
+  transform: rotateY(180deg);
+}
+.card-face {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 11% 11% 10%;
+  background: #fff;
+  text-align: left;
+}
+.card-face h3,
+.card-face span {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-size: clamp(1.15rem, 1.75vw, 1.95rem);
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+.card-face span {
+  rotate: 180deg;
+}
+.block {
+  flex: none;
+  width: clamp(1.2rem, 1.75vw, 1.9rem);
+  fill: currentColor;
+}
+.card-face li {
+  padding: 0.62em 0;
+  font-size: clamp(0.85rem, 1.12vw, 1.2rem);
+  line-height: 1.25;
+}
+.card-face li + li {
+  background: radial-gradient(circle, #b9bfb0 1px, transparent 1.4px) 0 0 / 8px 3px repeat-x;
+}
+
+/* ---------- Achievements ---------- */
+.wins {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
+  padding: clamp(6rem, 11vw, 11rem) clamp(1.25rem, 4vw, 4rem) clamp(7rem, 13vw, 13rem);
+  background: #000;
+  color: #fff;
 }
-.slab > span {
+.wins .big {
+  margin-bottom: clamp(2.5rem, 5vw, 5rem);
+}
+.wins-giant {
   position: absolute;
   inset: 0;
   z-index: -1;
-  clip-path: var(--shape);
-  overflow: hidden; /* keeps the sliding light from widening the page */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  color: transparent;
+  font-size: clamp(8rem, 27vw, 32rem);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  -webkit-text-stroke: 1px #1d2226;
 }
-/* the icy thickness under the slab */
-.slab > .slab-side {
-  inset: 14px 0 -14px;
-  background: linear-gradient(
-    100deg,
-    var(--ice-1),
-    var(--ice-2) 38%,
-    color-mix(in srgb, var(--tint) 55%, var(--ice-1)) 78%,
-    var(--ice-2)
-  );
+.wins-giant:not(.wins-lit) {
+  mask-image: linear-gradient(transparent, #000 22% 74%, transparent 96%);
 }
-/* the lit edge: always bright at one corner, and near the mouse */
-.slab > .slab-edge {
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--tint) 60%, var(--border)),
-    var(--border) 45%,
-    color-mix(in srgb, var(--tint) 70%, var(--border))
-  );
+.wins-giant span:nth-child(even) {
+  align-self: flex-end;
 }
-/* the stone face */
-.slab > .slab-face {
-  inset: 2px;
-  background:
-    radial-gradient(
-      ellipse 60% 85% at 82% 45%,
-      color-mix(in srgb, var(--tint) 34%, transparent),
-      transparent
-    ),
-    var(--card);
-}
-/* the light under the mouse: a disc that slides, one for the edge and one for the face */
-.slab > .slab-edge::before,
-.slab > .slab-face::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 52rem;
-  height: 52rem;
+.wins-lit {
+  -webkit-text-stroke: 1.5px transparent;
   background: radial-gradient(
-    circle closest-side,
-    color-mix(in srgb, var(--tint) 45%, #fff),
-    var(--tint) 40%,
-    transparent
+    circle 21rem at var(--mx, 70%) var(--my, 20%),
+    var(--lime),
+    #7fe3c0 38%,
+    #5f8dff 62%,
+    transparent 72%
   );
-  transform: translate3d(calc(var(--mx) - 26rem), calc(var(--my) - 26rem), 0);
-  will-change: transform;
+  background-clip: padding-box;
+  -webkit-text-stroke-color: var(--lime);
+  background: none;
+  mask-image:
+    linear-gradient(transparent, #000 22% 74%, transparent 96%),
+    radial-gradient(circle 22rem at var(--mx, 70%) var(--my, 20%), #000, transparent);
+  mask-composite: intersect;
 }
-.slab > .slab-face::before {
-  background: radial-gradient(
-    circle closest-side,
-    color-mix(in srgb, var(--tint) 20%, transparent),
-    transparent
-  );
+.wins li {
+  display: grid;
+  gap: 0.8rem 3rem;
+  padding: 2rem 0;
+  border-top: 1px solid #33393e;
 }
-.slab > .slab-face::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: color-mix(in srgb, var(--tint) 55%, var(--foreground));
-  opacity: var(--slab-crack);
-  mask: url(/bg/cracks.webp) calc(var(--i) * 31%) calc(var(--i) * 47%) / 1500px auto;
-  -webkit-mask: url(/bg/cracks.webp) calc(var(--i) * 31%) calc(var(--i) * 47%) / 1500px auto;
+.wins h3 {
+  font-size: 1.25rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.wins li div p {
+  margin-top: 0.2rem;
+  color: #a9b3b6;
+}
+.wins-status {
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.wins li:first-child .wins-status {
+  color: var(--lime);
+  font-size: clamp(2.8rem, 4.3vw, 4.4rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  white-space: nowrap;
 }
 
-/* the screenshot is a solid block too */
-.shot3d {
-  padding: 0 1.25rem 1rem 0;
-  perspective: 1300px;
-}
-.shot3d-body {
-  will-change: transform;
+/* ---------- Contact ---------- */
+.end {
   position: relative;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 125svh;
+  padding: clamp(6rem, 11vw, 11rem) clamp(1.25rem, 4vw, 4rem) 1.8rem;
+  background: var(--ink);
+  color: #fff;
 }
-.shot3d-body > * {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 22px) 0,
-    100% 22px,
-    100% 100%,
-    22px 100%,
-    0 calc(100% - 22px)
-  );
+.pile {
+  position: absolute;
+  inset: 0 0 4.8rem;
+  z-index: -1;
+  width: 100%;
+  height: calc(100% - 4.8rem);
 }
-.shot3d-body > img {
+.end-face {
+  display: inline-block;
+  overflow: hidden;
+  width: 0.92em;
+  height: 0.92em;
+  margin-right: 0.1em;
+  border-radius: 50%;
+  vertical-align: -0.12em;
+  background: #b4b7b9;
+}
+.end-face img {
+  width: 260%;
+  max-width: none;
+  margin: -20% 0 0 -73%;
+}
+.end-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 1rem 0 3rem;
+  padding-right: clamp(0rem, 9vw, 9rem);
+  font-size: 1.15rem;
+}
+.round-lime {
+  flex: none;
+  background: var(--lime);
+  color: var(--ink);
+}
+.round-lime:hover {
+  background: #fff;
+}
+.end-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2.4rem;
+  font-size: 1.15rem;
+}
+.end-links a,
+.end footer a {
+  color: #fff;
+}
+.end footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  margin-top: clamp(5rem, 9vw, 9rem);
+  color: #b3b9c1;
+}
+@media (min-width: 900px) {
+  .about-study {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .wins li {
+    grid-template-columns: 1fr 2.1fr;
+    align-items: center;
+  }
+  .more article {
+    grid-template-columns: 1.1fr 1.5fr minmax(11rem, auto);
+    align-items: center;
+  }
+}
+
+/* ---------- The journey: float, tunnel, valley ---------- */
+.float {
+  height: 1500svh;
+  margin-top: -6svh;
+}
+.float-short {
+  height: 460svh;
+}
+.float-hold {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.float-side {
+  position: absolute;
+  inset: 0 clamp(1.25rem, 5vw, 5rem) 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6rem;
+  width: min(33rem, 38vw);
+}
+.float-side h2 {
+  font-size: clamp(2rem, 3.6vw, 3.8rem);
+  font-weight: 450;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.float-side p {
+  color: var(--mute);
+  font-size: 1.15rem;
+}
+.float-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  border-radius: calc(var(--edge, 1) * 3.6rem);
+  box-shadow:
+    0 0 0 calc(var(--edge, 1) * 2.1rem) #0c0d10,
+    0 0 0 calc(var(--edge, 1) * 2.3rem) #5b6067,
+    0 calc(var(--edge, 1) * 5rem) calc(var(--edge, 1) * 9rem) rgb(20 24 32 / 0.35);
+}
+.float-screen canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
+  height: 100%;
 }
-.shot3d-body > span {
+.float-screen canvas + canvas {
+  visibility: hidden;
+}
+.float-words {
   position: absolute;
   inset: 0;
-  transform: translateZ(calc(var(--n) * -11px));
-  background: linear-gradient(120deg, var(--ice-1), color-mix(in srgb, var(--tint) 75%, #fff));
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 0 0.28em;
+  max-width: 13em;
+  margin: auto;
+  color: #fff;
+  font-size: clamp(2.6rem, 7.2vw, 8.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  opacity: 0;
 }
-.shot3d-body > span:last-of-type {
-  inset: -2px;
-  background: var(--tint);
+.float-words span {
+  will-change: transform;
 }
-@media (max-width: 1023px) {
-  .slab {
-    --rx: 6deg;
-    --ry: -11deg;
-    --cut: 20px;
-  }
+.float-name {
+  position: absolute;
+  inset: auto 0 clamp(1rem, 4vh, 3rem);
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+  color: #fff;
+  font-size: clamp(5rem, 24.6vw, 34rem);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  visibility: hidden;
+}
+.float-name span {
+  transform-origin: 0 100%;
+}
+.float-land {
+  position: absolute;
+  inset: auto clamp(1.25rem, 4vw, 4rem) clamp(1.8rem, 5.5vh, 4rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  color: #fff;
+  font-size: clamp(1.8rem, 4.1vw, 4.7rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 2rem rgb(0 0 0 / 0.45);
+  visibility: hidden;
+}
+.float-land i {
+  display: block;
+  overflow: hidden;
+  font-style: normal;
+  white-space: nowrap;
+}
+.float-land b {
+  display: inline-block;
+  font-weight: 450;
+}
+.float-land p + p {
+  text-align: right;
+}
+.float-plus {
+  position: absolute;
+  inset: 50% clamp(1.25rem, 4vw, 4rem) auto;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.float-marks .float-plus {
+  opacity: 0.55;
+}
+.float-plus i {
+  width: 1.1rem;
+  height: 1.1rem;
+  background:
+    linear-gradient(#fff, #fff) center / 100% 1.5px no-repeat,
+    linear-gradient(#fff, #fff) center / 1.5px 100% no-repeat;
 }
 
-/* Large slabs stack while you scroll, only when they fit the screen */
-@media (min-width: 1024px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) {
-  .stack > .slab {
-    position: sticky;
-    top: calc(5.5rem + var(--i) * 14px);
-    height: 640px;
+@media (max-width: 760px) {
+  .hero-me {
+    height: 84%;
+    mask-image: linear-gradient(transparent, #000 14%);
+  }
+  .hero {
+    background: linear-gradient(#b0b4b7 20%, #b9bbbd);
+  }
+  .hero::after {
+    background: linear-gradient(rgb(22 24 29 / 0.34), transparent 24% 52%, rgb(22 24 29 / 0.5));
+  }
+  .wide-only {
+    display: none;
+  }
+  .hero-place {
+    display: none;
+  }
+  .hero-role {
+    top: auto;
+    left: 1.25rem;
+    bottom: 1.6rem;
+    font-size: 1.15rem;
+  }
+  .hero-role svg {
+    display: none;
+  }
+  .hero-line {
+    bottom: 5.6rem;
+  }
+  .about-stage {
+    height: auto;
+  }
+  .about-hold {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 78svh 1.25rem 2rem;
+  }
+  .about-hold canvas {
+    mask-image: linear-gradient(#000 70%, transparent);
+    height: 86svh;
+  }
+  .about-text,
+  .about dl {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+  .about dl {
+    margin-bottom: 2rem;
+  }
+  .pile {
+    bottom: 7rem;
+    height: calc(100% - 7rem);
+  }
+  .cards {
+    inset: 24% 0 0;
+  }
+  .card {
+    --w: min(42vw, 26svh);
+    transform: translate3d(
+        calc(var(--spread, 0) * var(--w) * 1.08 * var(--px)),
+        calc(var(--spread, 0) * var(--w) * 1.56 * var(--py)),
+        calc(var(--lift, 0) * 4rem)
+      )
+      rotate(calc(var(--i) * 6deg * (1 - var(--spread, 0))));
+  }
+  .card:nth-child(odd) {
+    --px: -0.5;
+  }
+  .card:nth-child(even) {
+    --px: 0.5;
+  }
+  .card:nth-child(-n + 2) {
+    --py: 0;
+  }
+  .card:nth-child(n + 3) {
+    --py: 1;
+  }
+  .card-face {
+    padding: 0.8rem;
+  }
+  .card-face h3 {
+    font-size: 1rem;
+  }
+  .card-face li {
+    padding: 0.2em 0;
+    font-size: 0.8rem;
+  }
+  .card-face span {
+    display: none;
+  }
+  .float-side {
+    inset: 5svh 1.25rem auto;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    width: auto;
+  }
+  .float-side p {
+    font-size: 1rem;
+  }
+  .float-land {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .float-land p + p {
+    text-align: left;
+  }
+  .menu button {
+    width: 3.7rem;
+    height: 3.7rem;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
     animation: none !important;
-    transition: none !important;
+    transition-duration: 0.01ms !important;
   }
-  .hero {
-    height: 100svh;
+}
+
+@media (min-width: 820px) {
+  /* an odd last card takes the full row */
+  .work-grid article:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .work-grid article:last-child:nth-child(odd) .work-pic {
+    aspect-ratio: 16 / 7.4;
+    padding-inline: 12%;
+  }
+}
+
+/* Scroll-driven extras, for browsers that support them */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ribbon path {
+      animation: draw linear both;
+      animation-timeline: view(block);
+      animation-range: entry 10% exit 55%;
+    }
+    .work-pic {
+      transform-origin: 50% 0;
+      animation: bend linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 95%;
+    }
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bend {
+  from {
+    transform: perspective(900px) rotateX(-26deg) scale(0.84);
+    border-radius: 3.2rem;
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- The door: two tickets ---------- */
+.menu nav .menu-swap {
+  margin-top: 1.2rem;
+  color: var(--lime);
+  font-size: 1.15rem;
+}
+.gate {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2rem, 6vh, 4.5rem);
+  min-height: 100svh;
+  overflow: hidden;
+  padding: clamp(2rem, 5vh, 4rem) clamp(1.25rem, 4vw, 4rem);
+  background: var(--ink);
+  color: #fff;
+}
+.gate-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+.gate h1 {
+  max-width: 13em;
+  font-size: clamp(2.3rem, 5vw, 5.4rem);
+  font-weight: 450;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.gate-top p {
+  padding-bottom: 0.5em;
+  color: #b3b9c1;
+  font-size: 1.15rem;
+}
+.gate-row {
+  display: grid;
+  gap: clamp(1.6rem, 3vw, 3.2rem);
+}
+.ticket {
+  --cut: clamp(0.8rem, 1.3vw, 1.3rem);
+  display: grid;
+  grid-template-columns: 1fr 23%;
+  color: var(--ink);
+  text-decoration: none;
+  transform: perspective(1400px) rotate(var(--lean)) rotateX(calc(var(--y, 0) * -9deg))
+    rotateY(calc(var(--x, 0) * 11deg));
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.45s;
+}
+.ticket-1 {
+  --lean: -1.6deg;
+  --card: #c9c6d8;
+}
+.ticket-2 {
+  --lean: 1.6deg;
+  --card: var(--lime);
+}
+.ticket:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 0.6rem;
+}
+.ticket-body,
+.ticket-stub {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+}
+/* round bites where the ticket tears */
+.ticket-body {
+  padding: clamp(0.7rem, 1vw, 1rem);
+  padding-bottom: clamp(0.9rem, 1.4vw, 1.4rem);
+  border-radius: 1rem 0 0 1rem;
+  mask:
+    radial-gradient(circle var(--cut) at 100% 0, transparent 97%, #000) 0 0 / 100% 51% no-repeat,
+    radial-gradient(circle var(--cut) at 100% 100%, transparent 97%, #000) 0 100% / 100% 51%
+      no-repeat;
+}
+.ticket-stub {
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(0.9rem, 1.6vw, 1.7rem) 0.6rem;
+  border-radius: 0 1rem 1rem 0;
+  transform-origin: 0 100%;
+  transition: transform 0.45s var(--ease);
+  mask:
+    radial-gradient(circle var(--cut) at 0 0, transparent 97%, #000) 0 0 / 100% 51% no-repeat,
+    radial-gradient(circle var(--cut) at 0 100%, transparent 97%, #000) 0 100% / 100% 51% no-repeat;
+}
+.ticket-stub::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--cut) + 0.35rem) auto calc(var(--cut) + 0.35rem) -1px;
+  width: 3px;
+  background: linear-gradient(var(--ink) 50%, transparent 0) 0 0 / 3px 0.7rem;
+}
+.ticket img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 620;
+  object-fit: cover;
+  border-radius: 0.55rem 0.2rem 0.2rem 0.55rem;
+}
+.ticket-name {
+  margin-top: 0.75rem;
+  font-size: clamp(1.5rem, 2.5vw, 2.7rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.ticket-text {
+  margin-top: 0.3rem;
+  font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+}
+.ticket-no {
+  font-size: clamp(4rem, 9vw, 10rem);
+  font-weight: 450;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+}
+.ticket-enter {
+  padding: 0.6em 1.1em;
+  border-radius: 9rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+}
+@media (hover: hover) {
+  .ticket:hover .ticket-stub {
+    transform: rotate(3.5deg) translateX(0.35rem);
+  }
+}
+.gate-go .ticket:not(.ticket-torn),
+.gate-go .gate-top {
+  opacity: 0;
+}
+.gate-top {
+  transition: opacity 0.45s;
+}
+.ticket.ticket-torn {
+  z-index: 2;
+  opacity: 0;
+  transform: perspective(1400px) scale(1.12);
+  transition:
+    transform 0.85s var(--ease),
+    opacity 0.3s 0.55s;
+}
+.ticket.ticket-torn .ticket-stub {
+  transform: translate(3.5rem, 55vh) rotate(38deg);
+  transition: transform 0.85s cubic-bezier(0.5, 0, 0.85, 0.5);
+}
+@media (min-width: 760px) {
+  .gate-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket,
+  .ticket-stub {
+    transition: none;
   }
 }

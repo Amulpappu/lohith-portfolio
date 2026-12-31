@@ -46,6 +46,9 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // the first portfolio is a folder of ready files; hosts that don't open folders land here
+    if (/^\/first\/?$/.test(new URL(request.url).pathname))
+      return Response.redirect(new URL("/first/index.html", request.url), 302);
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

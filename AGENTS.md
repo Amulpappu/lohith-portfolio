@@ -1,6 +1,12 @@
 # Working on this portfolio
 
-This is Lohith K's personal portfolio. It's one page built with TanStack Start, React and Tailwind. It deploys to Vercel automatically when `main` is pushed.
+This is Lohith K's personal portfolio. It's built with TanStack Start, React and Tailwind. It deploys to Vercel automatically when `main` is pushed.
+
+It has three addresses:
+
+- `/` (`src/routes/index.tsx`): the door, with one ticket for each portfolio.
+- `/second` (`src/routes/second.tsx`): the current portfolio. Everything below is about this one.
+- `/first/` (`public/first/`): the first portfolio, frozen as built files. Don't edit it by hand. Its source is commit `e3b5a2a`.
 
 **All content lives in `src/data/portfolio.ts`.** To add or change a project, edit only that file. Don't touch the page layout or styles unless asked.
 
@@ -14,10 +20,10 @@ This is Lohith K's personal portfolio. It's one page built with TanStack Start, 
    - `tags`: the real languages and libraries used. Check the repo's language bar, `requirements.txt` or `package.json`.
    - `status`: an honest label. Use "Deployed (...)" only if there's a live link. Otherwise use something like "Working bot", "Prototype · in development", "Android app (APK)" or "Workshop project".
    - `repoUrl`: the **exact** repo URL, `https://github.com/Amulpappu/<repo-name>`. Never use the profile URL `https://github.com/Amulpappu`.
-   - `shot` (optional): a real screenshot, saved as `public/shots/<name>.webp` (1440 x 900). Run the project and capture it. Never use a mockup or invented numbers. Projects with a `shot` appear as large stacked cards; the others appear in the two-column list below.
+   - `shot` (optional): a real screenshot, saved as `public/shots/<name>.webp` (1440 x 900). Run the project and capture it. Never use a mockup or invented numbers. Projects with a `shot` appear as large cards; the others appear in the "More builds" list below.
    - `links` (optional): extra real links, such as `{ label: "Live", url: "https://..." }` for a deployed site.
 3. **Order:** put the strongest project first, and keep all projects with a `shot` before the ones without. Leave "Jiraiya Bot Monitor" first unless told otherwise.
-4. **Layout:** the page places cards by itself. On a laptop the large cards are 640px tall, so keep `built` to 3 short bullets and check that nothing is cut off.
+4. **Layout:** the page places cards by itself. An odd last card takes the full row.
 5. **Skills:** if the project uses a language or tool that isn't in `skills` yet, add it to the right group, then add its icon: save the official SVG in `public/icons/` and list it in `skillIcons` (`mono: true` for one-colour logos, so they show in both themes). Never draw a fake logo.
 
 ## Résumé
@@ -32,12 +38,18 @@ python3 scripts/make_resume.py public/Lohith_K_Resume.pdf
 
 ## Look
 
-- The hero shows two Blender renders of the name: `public/hero/clay*.webp` (grey model) and `public/hero/render*.webp` (finished). Each pair must come from the same camera, or the moving edge won't line up.
-- The page background is `public/bg/cracks.webp` plus `cracks-glow.webp`, lit near the mouse by `StoneBackground`. Keep it faint enough that text stays easy to read.
-- The top bar has no background of its own. `.stone-top` repeats the page background behind it so text fades out before the menu. Don't add a solid colour or border to the header.
-- Project cards are the `.slab` parts in `src/styles.css`. Each project can have a `tint` (its own brand colour) in the data file; everything on the card takes its light from it. Tags show an icon when the name is in `skillIcons`.
-- Light theme = the grey clay, dark theme = the finished render. Colours are the variables at the top of `src/styles.css`.
-- Headings use Grenze Gotisch, everything else uses Hanken Grotesk. Both are installed from npm, not loaded from Google.
+- First screen: `public/me/portrait.webp` with the name moving across it. The top-left logo slides from "© Code by Lohith" to "© Lohith K" on hover.
+- `src/three/keys.ts`: the floating 3D keyboard keys (three.js). The mouse pushes them, and typing makes the matching key jump.
+- `src/three/Float.tsx`: the black screen that grows on scroll. It draws `public/me/float/000.webp` to `119.webp`, one frame per scroll step. To use a new video, replace all frames and set `FRAMES`. The frame edges must be pure black.
+- `src/three/World.ts`: what follows it. The steel tunnel, then the ball swarm that becomes a padlock over the night valley. `public/me/figure.webp` is the small character seen from behind, `figure-n.webp` tells the light which way each part faces.
+- `src/three/Face.ts`: the portrait shaped by a moving light. `public/me/face.webp` is the cut-out, `face-n.webp` the surface directions and `face-z.png` the depth.
+- `src/three/tones.ts`: melts the page colour from one section into the next. A new section with its own colour must be added there.
+- `src/three/Scenes.tsx`: About, the moving tool rows, the card deck (first four skill groups, "AI tools" left out) and Achievements. `src/three/Pile.tsx`: the falling code symbols.
+- All 3D and canvas scenes stop when they are off screen, and lower their own resolution on slow machines. Keep both.
+- Colours are the variables at the top of `src/styles.css`. The page has one theme. `tint` in the data file is the colour behind a project's screenshot.
+- Visitors who prefer reduced motion get no greeting, moving name, smooth scrolling or bobbing. Keep that working.
+- The font is Hanken Grotesk, installed from npm, not loaded from Google.
+- `public/me/share.jpg` (1200 x 630) is the link preview.
 - Don't add files from paid template or asset sites: this repo is public.
 
 ## Rules

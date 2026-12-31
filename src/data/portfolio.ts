@@ -14,9 +14,9 @@ export type Project = {
   status: string;
   /** Exact repository URL. Leave it out until the real link exists. */
   repoUrl?: string;
-  /** Real screenshot in public/shots (1440 wide, .webp). Projects with one show as large stacked cards; keep them first. */
+  /** Real screenshot in public/shots (1440 x 900, .webp). Projects with one show as large cards; keep them first. */
   shot?: string;
-  /** The project's own colour, used for the light on its card. Pink if left out. */
+  /** The project's own colour, used behind its screenshot. Grey if left out. */
   tint?: string;
   /** Extra links shown inside the card (other repos, live demos). */
   links?: ProjectLink[];
@@ -90,6 +90,50 @@ const projects: Project[] = [
     links: [{ label: "Live", url: "https://skillpath-ai-green.vercel.app" }],
   },
   {
+    title: "MediSync AI",
+    subtitle: "Medicine stock planning for hospitals",
+    problem:
+      "One hospital runs out of a medicine while another has it sitting unused, close to its expiry date.",
+    built: [
+      "Predicts the date each medicine will run out",
+      "Finds stock that will expire before it is used",
+      "Suggests which facility should send it, and what to order",
+    ],
+    tags: ["Next.js", "TypeScript", "React", "Gemini API", "Zod", "Vitest", "Vercel"],
+    status: "Live on Vercel · sample data",
+    repoUrl: "https://github.com/Amulpappu/medisync-ai",
+    shot: "/shots/medisync.webp",
+    tint: "#17b3c9",
+    links: [{ label: "Live", url: "https://medisync-ai-kappa.vercel.app" }],
+  },
+  {
+    title: "QueueLess AI",
+    subtitle: "Order-ahead for the campus café",
+    problem: "Students lose their break standing in the café queue.",
+    built: [
+      "Order from the phone after scanning the café's changing QR code",
+      "The kitchen sees only paid orders, oldest first",
+      "Forecasts what to cook before the next rush",
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Zod", "Vercel"],
+    status: "Live on Vercel · demo mode",
+    repoUrl: "https://github.com/Amulpappu/queueless-ai",
+    shot: "/shots/queueless.webp",
+    tint: "#ffab2e",
+    links: [{ label: "Live", url: "https://queueless-ai-wine.vercel.app" }],
+  },
+  {
+    title: "AgriGuard",
+    problem: "Indian farmers lack quick access to crop disease screening.",
+    built: ["AI crop disease detection", "Crop health monitoring for farmers"],
+    tags: ["Next.js", "FastAPI", "Supabase", "Tailwind", "AI/ML"],
+    status: "Prototype · in development",
+    repoUrl: "https://github.com/Amulpappu/AgriGuard",
+    shot: "/shots/agriguard.webp",
+    tint: "#5fb838",
+    links: [{ label: "Live", url: "https://agriguard-two-phi.vercel.app" }],
+  },
+  {
     title: "ResQMesh",
     subtitle: "Offline disaster SOS network · Techspire Social Hackathon",
     problem:
@@ -128,14 +172,16 @@ const projects: Project[] = [
     tint: "#16b8d4",
   },
   {
-    title: "AgriGuard",
-    problem: "Indian farmers lack quick access to crop disease screening.",
-    built: ["AI crop disease detection", "Crop health monitoring for farmers"],
-    tags: ["Next.js", "FastAPI", "Supabase", "Tailwind", "AI/ML"],
-    status: "Prototype · in development",
-    repoUrl: "https://github.com/Amulpappu/AgriGuard",
-    tint: "#5fb838",
-    links: [{ label: "Live", url: "https://agriguard-two-phi.vercel.app" }],
+    title: "Hackathon Hunters Bot",
+    problem: "Students miss Tamil Nadu and online hackathons scattered across different sites.",
+    built: [
+      "Checks Unstop, Devpost, Devfolio and Knowafest three times a day",
+      "Posts new hackathons to Discord and skips repeats and closed ones",
+    ],
+    tags: ["Python", "GitHub Actions", "Discord webhooks"],
+    status: "Running on GitHub Actions",
+    repoUrl: "https://github.com/Amulpappu/hackathon-hunters-bot",
+    tint: "#5865f2",
   },
   {
     title: "SpendWise",
@@ -240,7 +286,6 @@ export const skillIcons: Record<string, { file: string; mono?: boolean }> = {
 export const site = {
   name: "Lohith K",
   monogram: "LK",
-  /** The 3D picture above it already shows the name. */
   headline: "Building secure, useful things with code & AI.",
   subline:
     "First-year B.E. CSE (Cyber Security) student at Rathinam Technical Campus. I build Discord bots, admin dashboards, AI tools and full-stack apps.",
