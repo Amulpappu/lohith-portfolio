@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { site, skillIcons } from "@/data/portfolio";
-import { Index } from "@/routes/index";
+import { Index } from "@/routes/second";
 
 const PROFILE = "https://github.com/Amulpappu";
 

@@ -17,7 +17,6 @@
     "rolldown": "1.2.1"
   },
   "dependencies": {
-    "@fontsource-variable/grenze-gotisch": "^6.0.1",
     "@fontsource-variable/hanken-grotesk": "^6.0.1",
     "@tailwindcss/vite": "^4.2.1",
     "@tanstack/react-query": "^5.101.1",
@@ -25,10 +24,12 @@
     "@tanstack/react-start": "1.168.60",
     "@tanstack/router-plugin": "1.168.42",
     "clsx": "^2.1.1",
+    "lenis": "1.3.4",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.2.1",
+    "three": "0.180.0",
     "vite-tsconfig-paths": "^6.0.2"
   },
   "devDependencies": {
@@ -39,6 +40,7 @@
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/three": "0.180.0",
     "@vitejs/plugin-react": "^5.2.0",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.1",
